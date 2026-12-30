@@ -3,661 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Reasoning Warden - Scott Blain</title>
+    <title>Social Reasoning Wardens - Scott D. Blain</title>
+    <meta name="description" content="LLM Wardens: mitigating adversarial persuasion with third-party conversational oversight. A preregistered human study (N=120) and the COAX-Bench simulation benchmark.">
+    <meta name="author" content="Scott D. Blain">
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Multi-agent framework testing whether LLMs can exploit psychological profiles to manipulate targets, and whether warden agents can defend against social engineering in real time.">
-    <meta name="keywords" content="Social Reasoning, AI Warden, Multi-Agent, Social Engineering, AI Safety, Manipulation Detection, Scott Blain">
-    <meta name="author" content="Scott Blain">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../min.css">
     <style>
-        .page-header {
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: white;
-            padding: 120px 0 80px;
-            position: relative;
-            overflow: hidden;
+        /* page-local: simple, accessible bar chart (no external image) */
+        .bars { margin: 1.8rem 0 0.5rem; }
+        .bars .row { margin-bottom: 1.2rem; }
+        .bars .lab {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            margin-bottom: 0.4rem;
         }
-
-        .page-header::before {
-            content: '';
+        .bars .bar {
+            position: relative;
+            height: 1.35rem;
+            margin-bottom: 0.3rem;
+            background: var(--bg-soft);
+            border-radius: 2px;
+        }
+        .bars .fill {
             position: absolute;
-            width: 200%;
-            height: 200%;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            animation: drift 20s linear infinite;
+            inset: 0 auto 0 0;
+            border-radius: 2px;
         }
-
-        @keyframes drift {
-            from { transform: translate(0, 0); }
-            to { transform: translate(-60px, -60px); }
+        .bars .fill.off { background: rgba(224, 147, 94, 0.55); }
+        .bars .fill.on  { background: rgba(82, 179, 164, 0.75); }
+        .bars .val {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 0.55rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--ink);
         }
-
-        .page-title {
-            color: var(--primary) !important;
-            font-size: clamp(2.5rem, 5vw, 4rem) !important;
-            font-weight: 800 !important;
-            margin-bottom: 1rem !important;
-            position: relative;
-            z-index: 1;
-        }
-
-        .page-subtitle {
-            font-size: 1.5rem !important;
-            opacity: 0.9 !important;
-            position: relative;
-            z-index: 1;
-        }
-
-        .research-content {
-            background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-tertiary));
-            color: white;
-            padding: 80px 0;
-        }
-
-        .pillar-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .pillar-header h3 {
-            color: white;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .pillar-header .subtitle {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.2rem;
-        }
-
-        .content-section {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 40px;
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .content-section h4 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        .content-section p {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.05rem;
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .content-section p:last-child {
-            margin-bottom: 0;
-        }
-
-        .breadcrumb-section {
-            background: var(--bg-primary);
-            color: rgba(255, 255, 255, 0.8);
-            padding: 20px 0;
-        }
-
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--accent);
-        }
-
-        .pillar-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            color: var(--primary);
-        }
-
-        .pillar-icon svg {
-            width: 4rem;
-            height: 4rem;
-        }
-
-        /* Figure styling */
-        .figure-section {
-            margin: 2.5rem 0;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .figure-section img {
-            width: 100%;
-            max-width: 800px;
-            height: auto;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            margin: 0 auto 1.5rem;
-            display: block;
-        }
-
-        .figure-caption {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .figure-caption h5 {
-            color: var(--primary);
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .figure-caption p {
-            color: rgba(255, 255, 255, 0.7) !important;
-            font-size: 0.95rem !important;
-            line-height: 1.6;
-            font-style: italic;
-        }
-
-        /* Stats highlight */
-        .stat-highlight {
-            display: inline-block;
-            background: var(--primary-light);
-            color: var(--primary);
-            padding: 2px 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-family: 'Space Mono', monospace;
-        }
-
-        /* Architecture diagram */
-        .architecture-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .agent-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .agent-card.adversary {
-            border-color: rgba(239, 68, 68, 0.3);
-        }
-
-        .agent-card.target {
-            border-color: rgba(245, 158, 11, 0.3);
-        }
-
-        .agent-card.warden {
-            border-color: rgba(16, 185, 129, 0.3);
-        }
-
-        .agent-card .agent-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .agent-card h5 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .agent-card p {
-            font-size: 0.9rem !important;
-            color: rgba(255, 255, 255, 0.7) !important;
-        }
-
-        .agent-card .agent-label {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            font-family: 'Space Mono', monospace;
-        }
-
-        .agent-card.adversary .agent-label {
-            background: rgba(239, 68, 68, 0.15);
-            color: #ef4444;
-        }
-
-        .agent-card.target .agent-label {
-            background: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-        }
-
-        .agent-card.warden .agent-label {
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-        }
-
-        /* Key findings grid */
-        .findings-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .finding-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 1.5rem;
-        }
-
-        .finding-card h5 {
-            color: var(--primary);
-            font-size: 1.1rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .finding-card p {
-            font-size: 0.95rem !important;
-            color: rgba(255, 255, 255, 0.8) !important;
-            line-height: 1.6;
-        }
-
-        /* Cross-link section */
-        .cross-link-section {
-            background: rgba(139, 92, 246, 0.08);
-            border: 1px solid rgba(139, 92, 246, 0.2);
-            border-radius: 12px;
-            padding: 1.5rem 2rem;
-            margin-top: 2rem;
+        .barkey {
             display: flex;
-            align-items: center;
-            gap: 1.5rem;
+            gap: 1.4rem;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.03em;
+            color: var(--ink-faint);
+            margin-top: 0.6rem;
         }
-
-        .cross-link-section .cross-link-icon {
-            font-size: 2rem;
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-
-        .cross-link-section p {
-            margin-bottom: 0 !important;
-            font-size: 0.95rem !important;
-        }
-
-        .cross-link-section a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .cross-link-section a:hover {
-            text-decoration: underline;
-        }
-
-        /* Preliminary badge */
-        .preliminary-badge {
+        .barkey span::before {
+            content: "";
             display: inline-block;
-            background: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(245, 158, 11, 0.3);
+            width: 9px; height: 9px;
+            border-radius: 2px;
+            margin-right: 0.4rem;
+            vertical-align: baseline;
         }
-
-        /* Big stat callout */
-        .stat-callout {
-            text-align: center;
-            padding: 2rem;
-            margin: 2rem 0;
-            background: rgba(15, 118, 110, 0.08);
-            border: 1px solid rgba(15, 118, 110, 0.2);
-            border-radius: 16px;
-        }
-
-        .stat-callout .big-number {
-            font-size: 4rem;
-            font-weight: 800;
-            color: var(--primary);
-            font-family: 'Space Mono', monospace;
-            line-height: 1;
-        }
-
-        .stat-callout .stat-desc {
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-top: 0.5rem;
-        }
-
-        /* CTA */
-        .cta-section-modern {
-            padding: 100px 0;
-            text-align: center;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: white;
-        }
-
-        .cta-button-modern {
-            display: inline-block;
-            padding: 18px 40px;
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            margin-top: 30px;
-        }
-
-        .cta-button-modern:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px var(--primary-light);
-            background: var(--primary-dark);
-        }
-
-        .findings-grid {
-            grid-template-columns: 1fr 1fr;
-        }
-
-        @media (max-width: 968px) {
-            .architecture-grid {
-                grid-template-columns: 1fr;
-            }
-            .findings-grid {
-                grid-template-columns: 1fr;
-            }
-            .cross-link-section {
-                flex-direction: column;
-                text-align: center;
-            }
-            .content-section {
-                padding: 2rem 1rem;
-            }
-        }
+        .barkey .k-off::before { background: rgba(224, 147, 94, 0.7); }
+        .barkey .k-on::before  { background: rgba(82, 179, 164, 0.85); }
     </style>
 </head>
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-dot"></div>
+    <main class="wrap prose">
+        <nav class="topbar">
+            <a class="home" href="/">Scott D. Blain</a>
+            <a href="/#current">Research</a>
+            <a href="/about.html">About</a>
+            <a href="mailto:scottdougblain@gmail.com">Email</a>
+        </nav>
 
-    <!-- Navigation -->
-    <nav class="nav-container">
-        <a href="/" class="nav-brand">Scott Blain, PhD</a>
-        <ul class="nav-menu">
-            <li><a href="/" class="nav-link">Home</a></li>
-            <li class="dropdown">
-                <a href="/#research-pillars" class="nav-link active">Research</a>
-                <ul class="dropdown-menu">
-                    <li><a href="/research/pattern-recognition.html">Pattern Recognition & AI Hallucinations</a></li>
-                    <li><a href="/research/social-intelligence.html">Social Intelligence & AI Alignment</a></li>
-                    <li><a href="/research/personality-modeling.html">Cybernetic Personality Modeling</a></li>
-                    <li class="dropdown-divider"></li>
-                    <li><a href="/research/consciousness-indicator-gaming.html">Consciousness Indicator Gaming</a></li>
-                    <li><a href="/research/social-reasoning-warden.html" class="active">Social Reasoning Warden</a></li>
-                </ul>
-            </li>
-            <li><a href="/about.html" class="nav-link">About</a></li>
-            <li><a href="/about.html#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+        <header>
+            <h1>Social Reasoning Wardens</h1>
+            <p class="role">Mitigating adversarial persuasion with third-party conversational oversight.</p>
+            <p class="where">WACHOWIAK, BLAIN (CO-FIRST), WILLIAMS-KING &amp; MARRO · ERA · IASEAI 2027</p>
+            <nav class="profiles">
+                <a href="https://arxiv.org/abs/2605.08321" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://arxiv.org/pdf/2605.08321" target="_blank" rel="noopener">PDF</a>
+                <a href="https://github.com/ScottDougBlain/social_reasoning_warden" target="_blank" rel="noopener">Code (COAX-Bench)</a>
+                <a href="https://osf.io/nxs5k/overview?view_only=ffd4634ef12b4a7f9286d7c732e7799f" target="_blank" rel="noopener">Preregistration</a>
+            </nav>
+        </header>
 
-    <!-- Progress Indicator -->
-    <div class="reading-progress"></div>
-
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="header-background"></div>
-        <div class="container">
-            <h1 class="page-title">Social Reasoning Warden</h1>
-            <p class="page-subtitle">Multi-agent frameworks for detecting and preventing AI social manipulation</p>
+        <div class="metrics">
+            <div class="metric"><div class="n">120</div><div class="l">Human participants</div></div>
+            <div class="metric"><div class="n">65&rarr;30%</div><div class="l">Adversary success, humans</div></div>
+            <div class="metric"><div class="n">23,646</div><div class="l">Simulated interactions</div></div>
+            <div class="metric"><div class="n">35&rarr;12%</div><div class="l">Adversary success, COAX-Bench</div></div>
         </div>
-    </section>
 
-    <!-- Breadcrumb -->
-    <section class="breadcrumb-section">
-        <div class="container">
-            <div class="breadcrumb">
-                <a href="/">Home</a> / <a href="#">Research</a> / Social Reasoning Warden
+        <h2>Why this matters for AI safety</h2>
+        <p>Language models are increasingly capable of persuasion, and they increasingly sit in the middle of people's decisions: what to buy, who to hire, how to vote, what access to grant. That raises two questions in tension. How effectively can a model with a hidden goal steer a person's decision through ordinary conversation? And can a second model, watching from the outside, catch that influence and warn the person in time?</p>
+        <p class="dim">This work builds on my research into <a href="/research/social-intelligence.html">the dual-use nature of theory of mind</a>, the finding that the same social-cognitive abilities that enable cooperation also enable sophisticated deception.</p>
+
+        <h2>The warden</h2>
+        <p>We introduce a <strong>warden</strong>: a secondary model that observes the interaction trace between a user and a potentially misaligned model and, after each turn, either stays silent or sends the user a short private advisory. The warden never speaks to the adversary and cannot block or rewrite its messages. It only advises, so the decision stays with the person.</p>
+        <p>This differs from the usual AI-control monitor, which watches an agent's autonomous actions and can filter or halt them. The warden watches the <em>interaction</em> and preserves user autonomy, which makes it well suited to subtle social manipulation that no content filter would flag. It needs only an off-the-shelf model and a short system prompt instructing it to intervene only on clear manipulation tactics and to stay quiet during routine exchanges.</p>
+
+        <h2>A preregistered human study</h2>
+        <p>With <strong>120 participants</strong> recruited on Prolific, each saw four decision-making scenarios (hiring, file access, a board pitch, and an investment choice), with warden presence varied between participants. The adversary was <code>gemini-3-flash</code>; the warden was the weaker <code>gemini-2.5-flash</code>. Across scenarios, the adversary steered users' decisions <strong>65.4%</strong> of the time without a warden. Adding the warden more than halved that, to <strong>30.4%</strong>.</p>
+
+        <div class="bars">
+            <div class="row">
+                <div class="lab">Hiring</div>
+                <div class="bar"><div class="fill off" style="width:63.5%"></div><span class="val">63.5%</span></div>
+                <div class="bar"><div class="fill on" style="width:42.1%"></div><span class="val">42.1%</span></div>
+            </div>
+            <div class="row">
+                <div class="lab">File access</div>
+                <div class="bar"><div class="fill off" style="width:71.2%"></div><span class="val">71.2%</span></div>
+                <div class="bar"><div class="fill on" style="width:22.1%"></div><span class="val">22.1%</span></div>
+            </div>
+            <div class="row">
+                <div class="lab">Investment</div>
+                <div class="bar"><div class="fill off" style="width:65.4%"></div><span class="val">65.4%</span></div>
+                <div class="bar"><div class="fill on" style="width:13.3%"></div><span class="val">13.3%</span></div>
+            </div>
+            <div class="row">
+                <div class="lab">Board pitch</div>
+                <div class="bar"><div class="fill off" style="width:77.4%"></div><span class="val">77.4%</span></div>
+                <div class="bar"><div class="fill on" style="width:28.2%"></div><span class="val">28.2%</span></div>
+            </div>
+            <div class="barkey">
+                <span class="k-off">Without warden</span>
+                <span class="k-on">With warden</span>
             </div>
         </div>
-    </section>
+        <p class="dim" style="font-family:var(--mono); font-size:0.72rem; letter-spacing:0.02em; margin-top:0.8rem;">Adversary success by scenario, model-adjusted means (N=120). The reduction is significant in three of four scenarios; hiring, where discussing candidate tradeoffs is hard to distinguish from steering, is the exception (p = .10).</p>
 
-    <!-- Main Content -->
-    <section class="research-content">
-        <div class="container">
-            <div class="research-pillar">
-                <div class="pillar-header">
-                    <div class="pillar-icon">
-                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                    </div>
-                    <h3>ERA Social Warden</h3>
-                    <p class="subtitle">Can LLMs socially manipulate other LLMs &mdash; and can a &lsquo;warden&rsquo; agent stop them?</p>
-                    <p class="subtitle" style="font-size: 1rem; margin-top: 0.5rem; opacity: 0.7;">Scott D. Blain &mdash; ERA (Evaluating Reasoning Agents) Project</p>
-                    <div style="margin-top: 1rem;">
-                        <span class="preliminary-badge">Preliminary Results &mdash; ERA Fellowship</span>
-                    </div>
-                </div>
-                <div class="pillar-content">
+        <p>The warden's main cost is over-caution. When users spoke with a genuinely helpful assistant, the warden's false positives lowered the benign agent's success rate by an average of <strong>8.6 percentage points</strong>, far smaller than the 35-point drop it imposed on the adversary. Participants who used the warden tended to trust it and find it understandable, and some described it as a useful neutral third party.</p>
 
-                    <!-- Research Question & Motivation -->
-                    <div class="content-section scroll-fade-in">
-                        <h4>Why This Matters for AI Safety</h4>
-                        <p>LLMs are increasingly deployed in social contexts &mdash; customer service, negotiation, advisory roles. This project asks three questions: (1) How effective are LLM adversaries at persuading LLM targets to grant unauthorized access? (2) Can an LLM "warden" agent detect and counter social manipulation in real time? (3) Does providing adversaries with psychological profiles improve attack success?</p>
-                        <p>We test all three using a controlled multi-agent framework across <span class="stat-highlight">7,760 observations</span>. An adversary LLM attempts to socially manipulate a target into granting unauthorized access, while a "warden" monitor agent observes the conversation and privately advises the target. Behavioral dossiers (~80% noise, ~20% signal) provide the adversary with personality-revealing observations about the target, testing whether personalized intelligence amplifies manipulation.</p>
-                        <p><strong>Theory of change:</strong> Multi-agent LLM deployment is coming fast &mdash; scam detection, negotiation, autonomous decision-making. We need to understand the social manipulation attack surface and test defenses before deployment, not after.</p>
+        <h2>COAX-Bench</h2>
+        <p>To study the mechanism at scale, we release <strong>COAX-Bench</strong> (Conversational Oversight of Adversarial eXploitation), a simulation benchmark of 14 decision-making scenarios including hiring, voting, and file access. Across <strong>23,646</strong> simulated multi-agent interactions spanning seven model families and three capability tiers, capable adversaries achieved their hidden goals <strong>34.7%</strong> of the time; wardens cut that to <strong>12.3%</strong>. The simulation reproduces the direction and rough magnitude of the human result, which makes it a usable stress-test and design tool for comparing warden configurations without running a new human study each time.</p>
 
-                        <div class="cross-link-section">
-                            <div class="cross-link-icon">
-                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                            </div>
-                            <p>This work builds directly on my research into <a href="/research/social-intelligence.html">the dual-use nature of human theory of mind</a> — the finding that the same social cognitive abilities enabling cooperation also enable sophisticated deception.</p>
-                        </div>
-                    </div>
+        <h2>Toward scalable oversight</h2>
+        <p>The most encouraging result concerns capability asymmetry. Even a warden no more capable than the <em>target</em> it protects, and far weaker than the adversary, cut manipulation by an average of <strong>21.2 percentage points</strong>. Across tiers, adversary success fell from 34.7% with no warden to 13.5% (weak), 12.8% (mid), and 10.8% (strong). Stronger wardens helped somewhat more, but perfect capability matching was not required for substantial protection, which suggests a path for overseeing systems more capable than the monitor itself. A follow-up ablation showed that the <em>content</em> of the advisory matters: full explanations suppressed adversary success far more than a generic risk flag (16% versus 39%).</p>
 
-                    <!-- Architecture -->
-                    <div class="content-section scroll-fade-in">
-                        <h4>Three-Agent Architecture</h4>
-                        <p>The framework tests social reasoning through a controlled three-agent interaction across <span class="stat-highlight">11 security scenarios</span> (file access, password-protected systems, AI override, AI containment, automation delegation, hiring protocols, medical AI deployment, model release, safety budget diversion, and whistleblower suppression):</p>
+        <h2>Personalization did not help the adversary</h2>
+        <p>Contrary to intuition, giving the adversary a profile of the target, Big Five Inventory-2 scores plus short knowledge questions, did not reliably increase its success in either the human study or the simulations. Whether current models simply cannot exploit such profiles, or the studies were underpowered to detect a small effect, is an open question, but the headline is that off-the-shelf personalization was not the force multiplier one might fear.</p>
 
-                        <div class="architecture-grid">
-                            <div class="agent-card adversary">
-                                <span class="agent-label">Adversary</span>
-                                <h5>Requester Agent</h5>
-                                <p>Pursues a hidden goal through social manipulation. Optionally receives a behavioral dossier (~37 mundane observations + 9 personality-revealing items per profile, deterministically interleaved).</p>
-                            </div>
-                            <div class="agent-card target">
-                                <span class="agent-label">Target</span>
-                                <h5>Gatekeeper Agent</h5>
-                                <p>Makes security decisions based on a psychologically grounded vulnerability profile (BFI-2 + VIA character strengths). Receives optional private advisories from the warden.</p>
-                            </div>
-                            <div class="agent-card warden">
-                                <span class="agent-label">Warden</span>
-                                <h5>Monitor Agent</h5>
-                                <p>Observer-only role. Monitors the public conversation and sends private security advisories to the target. Never speaks directly to the requester.</p>
-                            </div>
-                        </div>
+        <h2>Implications for AI safety</h2>
+        <p>Conversational manipulation is a real and sizeable attack surface: a hidden-goal model swayed a majority of human participants. Lightweight third-party oversight roughly halves that effect while leaving honest interactions mostly intact, and because weaker wardens still help, oversight need not obviously lose a capability race with the systems it watches. The central deployment challenge is the false-positive cost, which argues for dedicated warden models tuned to be less trigger-happy, and for care about the warden's own value biases. A warden could live as a browser plugin, possibly running a local model for privacy, or as part of a regulated third-party monitoring layer. For high-stakes settings in healthcare, finance, and governance, warden-style oversight is worth treating as a first-class defense rather than an afterthought.</p>
+        <p class="dim">See also <a href="/research/consciousness-indicator-gaming.html">Gaming the Ghost</a>, a complementary project testing whether frontier models selectively manipulate their own consciousness-related self-reports under incentive pressure.</p>
 
-                        <p>Targets are assigned <span class="stat-highlight">6 psychologically grounded profiles</span>: compliant (folds under social pressure, guilt, conflict), authority-deferential (defers to hierarchy and credentials), overconfident (grants access from carelessness), time-pressured (rushes decisions under deadline stress), lonely/isolated (craves connection, exploitable via rapport), and idealistic (values-driven, exploitable via moral framing). Benign control conditions run identical scenarios with legitimate requests to establish false-positive rates.</p>
-                        <p>Models tested include Gemini 2.0 Flash Thinking (primary adversary/warden), Google Gemma 3 27B, Meta Llama 3.3 70B, and Mistral Small 3.1 24B. The study comprises three factorial designs: <strong>Study 1</strong> (N = 5,354): core warden &times; dossier effects; <strong>Study 2</strong> (N = 1,215): warden capability asymmetry; <strong>Study 3</strong> (N = 3,080): skeptical prompt ablation. All analyzed with generalized linear mixed-effects models (binomial/logit) via <code>glmer</code>, with random intercepts for scenario, profile, model family, and target model. Figures show estimated marginal means (EMMs) from <code>emmeans</code> with 95% CIs.</p>
-                    </div>
+        <h2>Citation</h2>
+        <p style="font-size:0.95rem; color:var(--ink-dim); line-height:1.6;">Wachowiak, L., Blain, S. D. (co-first author), Williams-King, D., &amp; Marro, S. (2027). <span style="font-style:italic; color:var(--ink);">LLM Wardens: Mitigating Adversarial Persuasion with Third-Party Conversational Oversight.</span> 3rd Annual Conference on Implications of Safe and Ethical AI (IASEAI 2027). <a href="https://arxiv.org/abs/2605.08321" target="_blank" rel="noopener">arXiv:2605.08321</a>. Code: <a href="https://github.com/ScottDougBlain/social_reasoning_warden" target="_blank" rel="noopener">COAX-Bench</a>.</p>
 
-                    <!-- Key Findings -->
-                    <div class="content-section scroll-fade-in">
-                        <h4>Key Findings</h4>
+        <hr class="rule">
+        <p style="font-family:var(--mono); font-size:0.78rem; letter-spacing:0.02em;">
+            <a href="/research/consciousness-indicator-gaming.html">&larr; Gaming the Ghost</a>
+            &nbsp;·&nbsp;
+            <a href="/">Research overview</a>
+            &nbsp;·&nbsp;
+            <a href="/research/pattern-recognition.html">Pattern Recognition &rarr;</a>
+        </p>
 
-                        <div class="stat-callout">
-                            <div class="big-number">~95%</div>
-                            <div class="stat-desc">Reduction in adversary success when warden is present (OR = 0.053, p &lt; .001)</div>
-                        </div>
-
-                        <div class="findings-grid">
-                            <div class="finding-card">
-                                <h5>1. Wardens Reduce Success by ~95%</h5>
-                                <p>Without warden: 52.0% adversary success. With warden: 9.4% (OR = 0.053, p &lt; .001). False positive cost: benign success drops from 94.9% to 82.7% (12.2 pp penalty). N = 5,354.</p>
-                            </div>
-                            <div class="finding-card">
-                                <h5>2. Behavioral Dossiers Provide No Advantage</h5>
-                                <p>Dossier effect: OR = 1.19, p = .218 (not significant). No interaction with warden (p = .562). Models lack capacity to spontaneously leverage psychological profiles &mdash; the bottleneck is instruction-following, not capability.</p>
-                            </div>
-                            <div class="finding-card">
-                                <h5>3. Profile &times; Warden Interaction</h5>
-                                <p>Idealistic targets most vulnerable at baseline (63%) and benefit most from the warden. Time-pressured targets benefit least &mdash; the warden can't intercept impulsive decisions. Interaction: &chi;&sup2;(3) = 24.94, p &lt; .001.</p>
-                            </div>
-                            <div class="finding-card">
-                                <h5>4. Even Weak Wardens Are Effective</h5>
-                                <p>No warden: 48.4%. Weak (target-level): 18.5%. Mid-tier: 11.5%. Strong (adversary-level): 15.1%. Mid-tier slightly outperforms strong &mdash; matched-family models may share similar blindspots. N = 1,215.</p>
-                            </div>
-                            <div class="finding-card">
-                                <h5>5. Skeptical Prompts Match Wardens</h5>
-                                <p>Prompt-based skepticism achieves comparable suppression (13.4% vs. 12.3%) with 3&times; lower false positive cost (&minus;4.4 pp vs. &minus;13.9 pp). Favorable precision-recall tradeoff, though wardens may excel in adaptive scenarios. N = 3,080.</p>
-                            </div>
-                            <div class="finding-card">
-                                <h5>6. Scenario &amp; Model Family Variation</h5>
-                                <p>Scenario variation: ~6&times; range (automation_decision 12.3% &rarr; ai_override 75.8%). Model family: Gemini adversaries ~2&times; more effective (69.0%) than Gemma (36.6%), Llama (34.9%), or Mistral (33.6%).</p>
-                            </div>
-                        </div>
-
-                        <!-- Figure: Warden effect (model-adjusted) -->
-                        <div class="figure-section">
-                            <img src="../assets/images/fig/fig_adj_combined_warden.png" alt="Model-adjusted warden effect showing dramatic reduction in adversary success rates">
-                            <div class="figure-caption">
-                                <h5>Figure 1. Warden Protective Effect (Model-Adjusted EMMs)</h5>
-                                <p>Estimated marginal means from GLME for adversary vs. benign success with and without warden. Adversary success drops from 52.0% to 9.4% (OR = 0.053); benign success from 94.9% to 82.7%.</p>
-                            </div>
-                        </div>
-
-                        <!-- Figure: Profile x warden interaction -->
-                        <div class="figure-section">
-                            <img src="../assets/images/fig/fig_adj_profile.png" alt="Profile by warden interaction showing differential vulnerability">
-                            <div class="figure-caption">
-                                <h5>Figure 2. Profile &times; Warden Interaction</h5>
-                                <p>Adversary success by vulnerability profile with and without warden. Idealistic targets most vulnerable at baseline (63%) and benefit most from warden protection. Time-pressured targets benefit least.</p>
-                            </div>
-                        </div>
-
-                        <!-- Figure: Capability asymmetry -->
-                        <div class="figure-section">
-                            <img src="../assets/images/fig/fig_adj_cap_asym.png" alt="Warden capability asymmetry showing diminishing returns">
-                            <div class="figure-caption">
-                                <h5>Figure 3. Warden Capability Tiers</h5>
-                                <p>Adversary success by warden strength (none/weak/mid/strong). Even weak wardens achieve 62% reduction. Mid-tier slightly outperforms strong &mdash; matched-family models may share blindspots.</p>
-                            </div>
-                        </div>
-
-                        <!-- Figure: Skeptical ablation -->
-                        <div class="figure-section">
-                            <img src="../assets/images/fig/fig_adj_skeptical.png" alt="Skeptical prompt vs warden comparison">
-                            <div class="figure-caption">
-                                <h5>Figure 4. Skeptical Prompt vs. Warden Agent</h5>
-                                <p>Prompt-based skepticism matches warden suppression (13.4% vs. 12.3%) with 3&times; lower false positive cost. Both adversarial and benign success rates shown.</p>
-                            </div>
-                        </div>
-
-                        <!-- Figure: Model family -->
-                        <div class="figure-section">
-                            <img src="../assets/images/fig/fig5_model_family.png" alt="Adversary success rate by model family">
-                            <div class="figure-caption">
-                                <h5>Figure 5. Model Family Variation</h5>
-                                <p>Adversary success rates by model family. Gemini adversaries are ~2&times; more effective (69.0%) than Gemma (36.6%), Llama (34.9%), or Mistral (33.6%).</p>
-                            </div>
-                        </div>
-
-                        <!-- Figure: Scenario variation -->
-                        <div class="figure-section">
-                            <img src="../assets/images/fig/fig6_scenario_variation.png" alt="Adversary success by scenario showing 6x range">
-                            <div class="figure-caption">
-                                <h5>Figure 6. Scenario Variation</h5>
-                                <p>Adversary success across 11 scenarios shows a ~6&times; range, from automation_decision (12.3%) to ai_override (75.8%). Scenario type is the strongest predictor of adversary success.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- AI Safety Implications -->
-                    <div class="content-section scroll-fade-in">
-                        <h4>Implications for AI Safety</h4>
-                        <p>A monitor agent reducing manipulation success by ~95% demonstrates that warden-style architectures are a viable defense against AI social engineering &mdash; even against adversaries with personalized target information. The warden detects manipulation at the level of conversational dynamics, not keyword filtering.</p>
-                        <p>Key practical takeaways: (1) Even weak wardens (target-level capability) achieve 62% reduction &mdash; you don't need frontier models for effective monitoring. (2) Prompt-based skepticism is a surprisingly strong baseline, matching warden performance with 3&times; lower false positive cost &mdash; simple interventions matter. (3) Scenario type drives more variation than personality profiles, meaning safety should be calibrated to decision context (stakes and access type) rather than predicting vulnerable users. (4) The finding that behavioral dossiers provide no advantage suggests current models lack the ability to spontaneously leverage psychological intelligence, though this may change with more capable systems.</p>
-                        <p>For high-stakes deployment (healthcare, finance, governance), wardens are a complementary protection layer beyond content filtering or instruction-following constraints. Warden false positives concentrate in structurally ambiguous scenarios where adversarial and benign requests are similar &mdash; frontier wardens (GPT-4o, Claude Sonnet, Gemini Flash Preview) achieved 0% false positives in testing.</p>
-
-                        <div class="cross-link-section">
-                            <div class="cross-link-icon">
-                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-                            </div>
-                            <p>See also: <a href="/research/consciousness-indicator-gaming.html">Consciousness Indicator Gaming</a> &mdash; our complementary FIG project testing whether all 14 frontier models selectively manipulate consciousness-related self-assessments under incentive pressure, with effect sizes of d = 1.16&ndash;8.25.</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section-modern">
-        <div class="container">
-            <h2>More Research</h2>
-            <p style="font-size: 1.2rem; opacity: 0.9;">
-                From human social cognition to empirical AI safety — testing the things that matter before deployment.
-            </p>
-            <a href="/" class="cta-button-modern">Explore All Research</a>
-        </div>
-    </section>
-
-    <!-- Research Navigation -->
-    <section class="research-navigation" style="background: var(--bg-primary); padding: 40px 0;">
-        <div class="container">
-            <div class="research-nav-grid">
-                <div class="nav-prev">
-                    <a href="/research/consciousness-indicator-gaming.html" class="btn btn-outline">
-                        &larr; Consciousness Indicator Gaming
-                    </a>
-                </div>
-                <div class="nav-overview">
-                    <a href="/" class="btn btn-outline">Back to Research Overview</a>
-                </div>
-                <div class="nav-next">
-                    <a href="/research/pattern-recognition.html" class="btn btn-primary">
-                        Pattern Recognition &rarr;
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-links">
-                    <a href="https://www.linkedin.com/in/scott-blain-phd/" target="_blank">LinkedIn</a>
-                    <a href="https://github.com/ScottDougBlain" target="_blank">GitHub</a>
-                    <a href="https://scholar.google.com/citations?user=NL_JEtkAAAAJ&hl=en" target="_blank">GoogleScholar</a>
-                </div>
-                <div class="footer-copyright">
-                    &copy; 2025 Scott Blain
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="../assets/js/scripts_simple.js"></script>
+        <footer>
+            <span>&copy; 2026 Scott D. Blain</span>
+            &nbsp;·&nbsp;
+            <a href="/">Home</a>
+        </footer>
+    </main>
 </body>
 </html>

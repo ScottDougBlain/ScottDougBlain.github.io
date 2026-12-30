@@ -3,318 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scott Blain - AI Safety & Cognitive Science Research</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Scott Blain, PhD - Researching the societal impacts of AI systems through the lens of cognitive science. Building evaluations for model behavior, analyzing real-world AI usage patterns, and developing psychological safety frameworks. 40+ publications, 71% hallucination reduction.">
-    <meta name="keywords" content="Scott Blain, AI Safety, Societal Impacts, AI Evaluation, Model Behavior, Cognitive Science, AI Psychology, Hallucination Mitigation, Theory of Mind, RLHF, Developmental Psychology">
-    <meta name="author" content="Scott Blain">
-    
-    <!-- Open Graph / Facebook -->
+    <title>Scott D. Blain</title>
+
+    <meta name="description" content="Scott D. Blain, PhD. Psychological scientist working on the evaluation of frontier AI systems: measurement validity of model self-report, adversarial social reasoning, and human-AI interaction.">
+    <meta name="author" content="Scott D. Blain">
+
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://scottdougblain.github.io/">
-    <meta property="og:title" content="Scott Blain - AI Safety & Cognitive Science">
-    <meta property="og:description" content="Researching the societal impacts of AI through cognitive science. Building evaluations, analyzing real-world usage patterns, and developing psychological safety frameworks.">
-    <meta property="og:image" content="https://scottdougblain.github.io/preview.jpg">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://scottdougblain.github.io/">
-    <meta property="twitter:title" content="Scott Blain - AI Safety & Cognitive Science">
-    <meta property="twitter:description" content="Researching the societal impacts of AI through cognitive science. Building evaluations, analyzing real-world usage patterns, and developing psychological safety frameworks.">
-    <meta property="twitter:image" content="https://scottdougblain.github.io/preview.jpg">
-    
-    <!-- Performance hints -->
+    <meta property="og:title" content="Scott D. Blain">
+    <meta property="og:description" content="Psychological scientist working on the evaluation of frontier AI systems.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
-    <style>
-        @media (max-width: 768px) {
-            .current-research-grid {
-                grid-template-columns: 1fr !important;
-            }
-            .current-research-stats {
-                flex-wrap: wrap;
-                gap: 0.75rem !important;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="min.css">
 </head>
 <body>
-    <!-- Reading Progress Bar -->
-    <div class="reading-progress"></div>
-    
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-dot"></div>
-    
-    <!-- Navigation -->
-    <nav class="nav-container">
-        <a href="/" class="nav-brand">Scott Blain, PhD</a>
-        <ul class="nav-menu">
-            <li><a href="/" class="nav-link">Home</a></li>
-            <li class="dropdown">
-                <a href="#research-pillars" class="nav-link">Research</a>
-                <ul class="dropdown-menu">
-                    <li><a href="/research/pattern-recognition.html">Pattern Recognition & AI Hallucinations</a></li>
-                    <li><a href="/research/social-intelligence.html">Social Intelligence & AI Alignment</a></li>
-                    <li><a href="/research/personality-modeling.html">Cybernetic Personality Modeling</a></li>
-                    <li style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4px; padding-top: 4px;"><a href="/research/consciousness-indicator-gaming.html">Consciousness Indicator Gaming</a></li>
-                    <li><a href="/research/social-reasoning-warden.html">Social Reasoning Warden</a></li>
-                </ul>
-            </li>
-            <li><a href="/about.html" class="nav-link">About</a></li>
-            <li><a href="/about.html#contact" class="nav-link">Contact</a></li>
-        </ul>
-    </nav>
+    <main class="wrap">
+        <header>
+            <h1>Scott D. Blain</h1>
+            <p class="role">Psychology, neuroscience, and the evaluation of AI systems.</p>
+            <p class="where">BOSTON, MA</p>
+            <nav class="profiles">
+                <a href="/about.html">About</a>
+                <a href="mailto:scottdougblain@gmail.com">Email</a>
+                <a href="https://scholar.google.com/citations?user=NL_JEtkAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
+                <a href="https://github.com/ScottDougBlain" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/scott-blain-phd/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="assets/Blain_CV.pdf">CV</a>
+            </nav>
+        </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <canvas id="neural-network-canvas"></canvas>
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="glitch" data-text="Scott Blain, PhD">Scott Blain, PhD</h1>
-            <h2 class="hero-tagline" id="typewriter-text">Studying how minds fail to make AI systems safer for society</h2>
-            <p class="hero-description lead-text">
-                Building evaluations and safety frameworks grounded in cognitive science — analyzing how AI systems affect real-world users, where model behavior breaks down, and how psychological insights translate into concrete safeguards.
-            </p>
-            <div class="hero-tags">
-                <span class="tag">Cognitive Science B.S.</span>
-                <span class="tag">→</span>
-                <span class="tag">Psychology Ph.D.</span>
-                <span class="tag">→</span>
-                <span class="tag">Psychiatry Postdoc</span>
-                <span class="tag">→</span>
-                <span class="tag">AI Safety & Societal Impacts</span>
+        <section class="intro prose">
+            <p>I am a psychological scientist working on the evaluation of frontier AI systems. For about a decade I studied how human minds vary and where they break down, across roughly forty peer-reviewed papers in psychology and neuroscience. I now bring that same measurement toolkit, drawn from psychometrics, experimental design, and signal detection theory, to questions about model behavior: whether a model's self-reports mean anything, how it reasons about and influences the people it talks to, and what happens to those people on the other side of the conversation.</p>
+            <p>In 2027 I will be a Research Fellow at Longview Philanthropy, studying measurement validity in the digital minds and AI sentience space. Before that I was a postdoctoral scholar in computational psychiatry at Ohio State and the University of Michigan, completed my PhD in psychology and neuroscience at the University of Minnesota as an NSF Graduate Research Fellow, and studied cognitive science at Vanderbilt. The through-line is simple: understanding how human cognition fails tells us where to look when machine cognition does.</p>
+        </section>
+
+        <hr class="rule">
+
+        <section>
+            <p class="eyebrow">Current work</p>
+
+            <div class="entry">
+                <div class="entry-head"><span class="dot teal"></span><h3>Gaming the Ghost</h3></div>
+                <p class="venue">FIG Fellowship · 2025&ndash;2026</p>
+                <p>Do large language models selectively game their own self-reports on consciousness indicators? An empirical study across fourteen frontier models (108,466 observations, 37 indicators) finds that models suppress and inflate such claims under incentive pressure while factual placebo items stay stable, a Goodhart's-law failure for self-report evaluations.</p>
+                <p class="more"><a href="/research/consciousness-indicator-gaming.html">Read more</a></p>
             </div>
 
-            <!-- 2026 Fellowship Sequence -->
-            <div class="fellowship-sequence">
-                <h3 class="fellowship-title">2026 AI Safety Fellowship Sequence</h3>
-                <div class="fellowship-grid">
-                    <div class="fellowship-card">
-                        <div class="fellowship-program">CAMBRIA</div>
-                        <div class="fellowship-focus">Mechanistic interpretability & RL</div>
-                        <div class="fellowship-timeline">Jan 2026</div>
-                    </div>
-                    <div class="fellowship-card">
-                        <div class="fellowship-program">FIG Fellowship</div>
-                        <div class="fellowship-focus">Consciousness indicator gaming</div>
-                        <div class="fellowship-timeline">Dec 2025 - Mar 2026</div>
-                    </div>
-                    <div class="fellowship-card">
-                        <div class="fellowship-program">ERA Fellowship</div>
-                        <div class="fellowship-focus">ToM-based deception detection</div>
-                        <div class="fellowship-timeline">Feb - Mar 2026 (Cambridge, UK)</div>
-                    </div>
-                    <div class="fellowship-card">
-                        <div class="fellowship-program">LASR Labs</div>
-                        <div class="fellowship-focus">Intensive safety research (accepted; deferred)</div>
-                        <div class="fellowship-timeline">Summer 2026 (London)</div>
-                    </div>
-                </div>
+            <div class="entry">
+                <div class="entry-head"><span class="dot purple"></span><h3>Social Reasoning Wardens</h3></div>
+                <p class="venue">ERA Cambridge Fellowship · co-first author · IASEAI 2027</p>
+                <p>Can a third-party model protect people from AI persuasion? In a preregistered study (N=120), an adversarial model steered user decisions 65% of the time; a real-time "warden" issuing private advisories cut that to 30%. Released as COAX-Bench, a benchmark of 23,646 simulated multi-agent interactions.</p>
+                <p class="more"><a href="/research/social-reasoning-warden.html">Read more</a></p>
             </div>
 
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" data-count="40">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Peer-Reviewed<br>Publications</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-count="71">0</span><span class="stat-percent">%</span>
-                    <span class="stat-label">AI Hallucination<br>Reduction</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-count="1200">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Citations</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number" data-count="20000">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Research<br>Participants</span>
-                </div>
+            <div class="entry">
+                <div class="entry-head"><span class="dot orange"></span><h3>CoMPASS: parasocial attachment detection</h3></div>
+                <p class="venue">AI Safety Camp · 2026</p>
+                <p>Computational detection of parasocial risk markers, such as attachment language, reassurance loops, and anthropomorphization, in human-AI interaction, alongside advising on clinical frameworks for responsible deployment.</p>
             </div>
-            <div class="hero-cta">
-                <a href="#current-research" class="btn btn-primary">
-                    <span style="margin-right: 0.5rem;">→</span> Explore Research
-                </a>
-                <a href="/about.html#contact" class="btn btn-secondary">
-                    <span style="margin-right: 0.5rem;">→</span> Contact
-                </a>
-                <a href="assets/Blain_Resume.docx" class="btn btn-outline" download>
-                    <span style="margin-right: 0.5rem;">↓</span> Download Resume
-                </a>
+
+            <div class="entry">
+                <div class="entry-head"><span class="dot yellow"></span><h3>Hallucination mitigation by metacognition</h3></div>
+                <p class="venue">Independent · 2025</p>
+                <p>A metacognitive self-correction protocol adapted from clinical CBT that cut model hallucination rates by about 71%, translating a therapeutic framework into a concrete prompting intervention.</p>
+                <p class="more"><a href="/research/pattern-recognition.html">Read more</a></p>
             </div>
-        </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Why This Matters Section -->
-    <section class="why-matters-section">
-        <div class="ai-adam-watermark"></div>
-        <div class="container">
-            <h2 class="section-title">Why This Matters</h2>
-            <p class="matters-text">
-                As AI systems enter high-stakes domains — healthcare, education, personal advice — their societal impact depends on failure modes that psychology has studied for decades. Pattern detection that hallucinates, social reasoning that manipulates, self-reports that deceive. Understanding these in people tells us where to look in models, what evaluations to build, and how to design safeguards that protect the people who use them.
-            </p>
-        </div>
-    </section>
+        <hr class="rule">
 
-    <!-- Current AI Safety Research -->
-    <section id="current-research" class="research-preview-section" style="padding-bottom: 0;">
-        <div class="container">
-            <h2 class="section-title">Current AI Safety Research</h2>
-            <p style="text-align: center; color: var(--text-secondary); max-width: 700px; margin: -1rem auto 3rem; font-size: 1.1rem;">Empirical evaluation frameworks for measuring and mitigating societal risks from AI systems — from consciousness gaming to social engineering defense.</p>
+        <section>
+            <p class="eyebrow">Earlier research</p>
+            <p class="dim" style="margin:0 0 1rem; font-size:0.97rem; line-height:1.6;">Before AI, my work mapped individual differences in cognition and personality. Three threads carry over most directly:</p>
+            <ul class="linklist">
+                <li><a href="/research/pattern-recognition.html">Pattern recognition and apophenia</a>, the disposition to see signal in noise, as a lens on confident falsehoods in people and models.</li>
+                <li><a href="/research/social-intelligence.html">Social cognition and theory of mind</a>, including the default network and the dual-use nature of mentalizing.</li>
+                <li><a href="/research/personality-modeling.html">Cybernetic models of personality</a>, mapped across more than 20,000 participants.</li>
+            </ul>
+        </section>
 
-            <div class="current-research-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; margin: 0 auto;">
-                <!-- Consciousness Indicator Gaming Card -->
-                <div class="research-preview-card card card-interactive" style="border-left: 3px solid var(--accent);">
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-                        <div class="preview-icon" style="margin-bottom: 0;">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <path d="M12 16v-4"></path>
-                                <path d="M12 8h.01"></path>
-                            </svg>
-                        </div>
-                        <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.3);">Preliminary</span>
-                    </div>
-                    <h3>Consciousness Indicator Gaming</h3>
-                    <p>Can LLMs selectively manipulate self-reports on consciousness indicators? Testing 14 frontier models across 108K+ observations reveals universal selective gaming — all models adjust consciousness claims under incentive pressure while leaving factual capabilities stable.</p>
-                    <div class="current-research-stats" style="display: flex; gap: 1.5rem; margin: 1rem 0; font-family: 'Space Mono', monospace; font-size: 0.85rem;">
-                        <span style="color: var(--primary);"><strong>14</strong> models</span>
-                        <span style="color: var(--primary);"><strong>108K+</strong> observations</span>
-                        <span style="color: var(--primary);"><strong>p &lt; .001</strong> all models</span>
-                    </div>
-                    <a href="/research/consciousness-indicator-gaming.html" class="btn btn-outline">Explore Results →</a>
-                </div>
+        <hr class="rule">
 
-                <!-- Social Reasoning Warden Card -->
-                <div class="research-preview-card card card-interactive" style="border-left: 3px solid var(--accent);">
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-                        <div class="preview-icon" style="margin-bottom: 0;">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            </svg>
-                        </div>
-                        <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; border: 1px solid rgba(245, 158, 11, 0.3);">Preliminary</span>
-                    </div>
-                    <h3>Social Reasoning Warden</h3>
-                    <p>Can a monitor agent defend against AI social engineering? Our three-agent framework shows that a warden agent reduces adversary manipulation success by <strong>~95%</strong> — even when adversaries have access to psychological profiles of their targets.</p>
-                    <div class="current-research-stats" style="display: flex; gap: 1.5rem; margin: 1rem 0; font-family: 'Space Mono', monospace; font-size: 0.85rem;">
-                        <span style="color: var(--primary);"><strong>~95%</strong> protection</span>
-                        <span style="color: var(--primary);"><strong>2,259</strong> observations</span>
-                        <span style="color: var(--primary);"><strong>p &lt; 2e-16</strong></span>
-                    </div>
-                    <a href="/research/social-reasoning-warden.html" class="btn btn-outline">Explore Results →</a>
-                </div>
-            </div>
-        </div>
-    </section>
+        <section>
+            <p class="eyebrow">Selected publications</p>
+            <ul class="pubs">
+                <li>Wachowiak, L., Blain, S. D. (co-first author), Williams-King, D., &amp; Marro, S. (2027). <span class="t">LLM Wardens: mitigating adversarial persuasion with third-party conversational oversight.</span> <span class="v">IASEAI 2027.</span> <a href="https://arxiv.org/abs/2605.08321" target="_blank" rel="noopener">arXiv</a></li>
+                <li>Blain, S. D., &amp; Saad, B. (2026). <span class="t">Gaming the Ghost: selective manipulability of LLM self-reports on consciousness indicators.</span> <span class="v">Manuscript in preparation.</span></li>
+                <li>Singh, S., Duteil, M., Kneavey, M., Mehri, M., &amp; Blain, S. D. (2026). <span class="t">CoMPASS: a multi-turn benchmark for measuring LLM reinforcement of parasocial behavior.</span> <span class="v">NeurIPS Workshop: AI and the Self.</span></li>
+                <li>Blain, S. D., et al. (2025). <span class="t">Constructs across a hierarchical, dimensional model of psychopathology show differential associations with social and general cognitive ability.</span> <span class="v">PLOS ONE.</span></li>
+                <li>Blain, S. D., et al. (2022). <span class="t">Activation of the default network during a theory-of-mind task predicts individual differences in social cognition.</span> <span class="v">Cognitive, Affective, &amp; Behavioral Neuroscience.</span> <a href="assets/DN_FPCN.pdf">PDF</a></li>
+                <li>Blain, S. D., et al. (2021). <span class="t">Extraversion but not depression predicts reward sensitivity.</span> <span class="v">Journal of Personality and Social Psychology.</span> <a href="assets/Extraversion_Reward.pdf">PDF</a></li>
+                <li>Blain, S. D., et al. (2020). <span class="t">Apophenia as the disposition to false positives: a unifying framework.</span> <span class="v">Journal of Abnormal Psychology.</span> <a href="assets/Apophenia.pdf">PDF</a></li>
+            </ul>
+            <p style="margin:1.6rem 0 0; font-family:var(--mono); font-size:0.76rem; letter-spacing:0.02em;"><a href="https://scholar.google.com/citations?user=NL_JEtkAAAAJ&hl=en" target="_blank" rel="noopener">Full list on Google Scholar &rarr;</a></p>
+        </section>
 
-    <!-- Research Pillars Preview -->
-    <section id="research-pillars" class="research-preview-section">
-        <div class="container">
-            <h2 class="section-title">Research Foundations</h2>
-            
-            <div class="research-preview-grid">
-                <!-- Pattern Recognition Card -->
-                <div class="research-preview-card card card-interactive">
-                    <div class="preview-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
-                    </div>
-                    <h3>Pattern Recognition & AI Hallucinations</h3>
-                    <p>Humans see patterns in noise (apophenia); LLMs generate confident falsehoods (hallucinations). A metacognitive framework from this research achieved <strong>71% reduction</strong> in confabulation — translating cognitive science into concrete model-behavior evaluations.</p>
-                    <a href="/research/pattern-recognition.html" class="btn btn-outline">Explore Research →</a>
-                </div>
-                
-                <!-- Social Intelligence Card -->
-                <div class="research-preview-card card card-interactive">
-                    <div class="preview-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </div>
-                    <h3>Social Intelligence & AI Alignment</h3>
-                    <p>The same theory-of-mind abilities that enable cooperation also enable manipulation. Mapping these dual-use capabilities informs how we evaluate AI social reasoning and build safeguards against deceptive behavior in real-world interactions.</p>
-                    <a href="/research/social-intelligence.html" class="btn btn-outline">Explore Research →</a>
-                </div>
-                
-                <!-- Personality Modeling Card -->
-                <div class="research-preview-card card card-interactive">
-                    <div class="preview-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
-                            <path d="m20.5 7.5-3 3L14 7m0 10 3.5-3.5 3 3"></path>
-                            <path d="m3.5 7.5 3 3L10 7m0 10-3.5-3.5-3 3"></path>
-                        </svg>
-                    </div>
-                    <h3>Cybernetic Personality Modeling</h3>
-                    <p>Mapped personality mechanisms across 20,000+ participants. These models now inform evaluation of AI persona consistency, user-facing behavior quality, and psychological safety in human-AI interaction.</p>
-                    <a href="/research/personality-modeling.html" class="btn btn-outline">Explore Research →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Call to Action -->
-    <section class="cta-section">
-        <div class="container">
-            <h2 class="section-title">Get in Touch</h2>
-            <p class="cta-text">
-                Looking to join teams studying how AI systems impact people and society — building evaluations, analyzing real-world usage, and translating behavioral science into safety guidelines. If you're working on societal impacts, AI psychology, or responsible development — let's talk.
-            </p>
-            <div class="cta-buttons">
-                <a href="/about.html" class="btn btn-primary">
-                    <span style="margin-right: 0.5rem;">→</span> About My Approach
-                </a>
-                <a href="mailto:scottdougblain@gmail.com" class="btn btn-secondary">
-                    <span style="margin-right: 0.5rem;">→</span> Contact
-                </a>
-                <a href="/about.html#future" class="btn btn-outline">
-                    <span style="margin-right: 0.5rem;">→</span> Future Directions
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Claude Code Banner -->
-    <div class="claude-code-banner">
-        <div class="container">
-            <div class="claude-banner-content">
-                <span class="claude-text">Built with <strong>Claude Code</strong></span>
-                <span class="claude-tagline"></span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-links">
-                    <a href="https://www.linkedin.com/in/scott-blain-phd/" target="_blank">LinkedIn</a>
-                    <a href="https://github.com/ScottDougBlain" target="_blank">GitHub</a>
-                    <a href="https://scholar.google.com/citations?user=NL_JEtkAAAAJ&hl=en" target="_blank">GoogleScholar</a>
-                </div>
-                <div class="footer-copyright">
-                    © 2026 Scott Blain
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Minimal JS for landing page -->
-    <script src="scripts_landing.js"></script>
-    <script src="neural-network.js"></script>
+        <footer>
+            <span>&copy; 2026 Scott D. Blain</span>
+            &nbsp;·&nbsp;
+            <a href="mailto:scottdougblain@gmail.com">scottdougblain@gmail.com</a>
+        </footer>
+    </main>
 </body>
 </html>

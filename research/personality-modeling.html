@@ -3,1491 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personality Meets AI - Scott Blain</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Discover how human personality traits shape AI behavior. Interactive demo showing how trait extremes predict AI failure modes in 20,000+ participants.">
-    <meta name="keywords" content="Personality AI, AI Safety, Human Traits, Scott Blain, Interactive Demo">
-    <meta name="author" content="Scott Blain">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="../styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Mono&display=swap" rel="stylesheet">
-    
+    <title>Personality and AI - Scott D. Blain</title>
+    <meta name="description" content="Using human personality traits to understand and shape AI behavior: Big Five research across 20,000+ participants, and what extreme trait expressions predict about model failure modes.">
+    <meta name="author" content="Scott D. Blain">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../min.css">
     <style>
-        /* Page header styling to match other research pages */
-        .page-header {
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: white;
-            padding: 120px 0 80px;
-            position: relative;
-            overflow: hidden;
+        /* ---- Big Five demo (page-local theme) ---- */
+        .demo {
+            border: 1px solid var(--rule); border-radius: 6px; padding: 1.6rem;
+            margin: 1.6rem 0 0.5rem; background: var(--bg-soft);
         }
-
-        .page-header::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            animation: drift 20s linear infinite;
+        .demo-eyebrow {
+            font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.14em; color: var(--teal); margin: 0 0 0.4rem;
         }
-
-        @keyframes drift {
-            from { transform: translate(0, 0); }
-            to { transform: translate(-60px, -60px); }
-        }
-
-        .page-header h1 {
-            color: var(--primary);
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .page-header p {
-            font-size: 1.5rem;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
-        }
-
-        .breadcrumb-section {
-            background: var(--bg-primary);
-            color: rgba(255, 255, 255, 0.8);
-            padding: 20px 0;
-        }
-
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--accent);
-        }
-
-        /* Research Content Section */
-        .research-content {
-            background: linear-gradient(to bottom, var(--bg-secondary), var(--bg-tertiary));
-            color: white;
-            padding: 80px 0;
-        }
-
-        .insight-grid-modern {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .insight-card-modern {
-            text-align: center;
-            padding: 40px 30px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            color: white;
-        }
-
-        .insight-card-modern:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-        }
-
-        .insight-icon-modern {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 20px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
-        /* Interactive Demo Section */
-        .demo-section-modern {
-            padding: 100px 0;
-            background: linear-gradient(to bottom, var(--bg-tertiary), var(--bg-primary));
-            position: relative;
-            overflow: hidden;
-        }
-        
-        /* Big5 Background for Demo Section */
-        .big5-demo-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('../assets/images/Big5.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            opacity: 0.08;
-            z-index: 1;
-            pointer-events: none;
-        }
-        
-        .big5-demo-background .background-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                to bottom,
-                rgba(10, 14, 39, 0.7) 0%,
-                rgba(10, 14, 39, 0.6) 50%,
-                rgba(10, 14, 39, 0.7) 100%
-            );
-            z-index: 2;
-        }
-        
-        .demo-section-modern .container,
-        .demo-section-modern .demo-container-modern {
-            position: relative;
-            z-index: 3;
-        }
-
-        .demo-container-modern {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 30px;
-            padding: 60px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            color: white;
-        }
-
-        .demo-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 40px;
-        }
-
-        .sliders-column {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .response-column {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
+        .demo-note { font-size: 0.86rem; color: var(--ink-faint); margin: 0 0 1.2rem; font-style: italic; }
         .user-question {
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            margin-bottom: 40px;
-            border-left: 4px solid #000000;
-            color: white;
+            font-size: 0.95rem; color: var(--ink); padding: 0.8rem 1rem; margin-bottom: 1.2rem;
+            border-left: 2px solid var(--rule); background: rgba(0,0,0,0.15); border-radius: 0 4px 4px 0;
         }
-
-        .trait-slider-modern {
-            margin: 30px 0;
-        }
-
-        .trait-header-modern {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .trait-label-modern {
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: white;
-        }
-
-        .trait-value-modern {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-        
-        /* Individual trait colors for sliders */
-        #openness-value { color: #10B981; }
-        #conscientiousness-value { color: #F59E0B; }
-        #extraversion-value { color: #EF4444; }
-        #agreeableness-value { color: #8B5CF6; }
-        #neuroticism-value { color: #06B6D4; }
-
+        .demo-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+        .trait-row { margin-bottom: 1rem; }
+        .trait-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.92rem; margin-bottom: 0.35rem; }
+        .trait-value-modern { font-family: var(--mono); font-size: 0.8rem; color: var(--teal); }
         .modern-slider {
-            width: 100%;
-            height: 8px;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.2);
-            outline: none;
-            -webkit-appearance: none;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+            border-radius: 3px; background: #1b2127; outline: none; margin: 0.1rem 0 0.4rem;
         }
-
         .modern-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: var(--primary);
-            cursor: pointer;
-            transition: all 0.3s ease;
+            -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%;
+            background: var(--teal); cursor: pointer; border: 2px solid var(--bg);
         }
-        
-        /* Individual slider thumb colors */
-        #openness::-webkit-slider-thumb { background: #10B981; }
-        #conscientiousness::-webkit-slider-thumb { background: #F59E0B; }
-        #extraversion::-webkit-slider-thumb { background: #EF4444; }
-        #agreeableness::-webkit-slider-thumb { background: #8B5CF6; }
-        #neuroticism::-webkit-slider-thumb { background: #06B6D4; }
-        
-        /* Firefox compatibility */
-        #openness::-moz-range-thumb { background: #10B981; border: none; }
-        #conscientiousness::-moz-range-thumb { background: #F59E0B; border: none; }
-        #extraversion::-moz-range-thumb { background: #EF4444; border: none; }
-        #agreeableness::-moz-range-thumb { background: #8B5CF6; border: none; }
-        #neuroticism::-moz-range-thumb { background: #06B6D4; border: none; }
-
-        .modern-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
+        .modern-slider::-moz-range-thumb {
+            width: 15px; height: 15px; border-radius: 50%; background: var(--teal);
+            cursor: pointer; border: 2px solid var(--bg);
         }
-        
-        /* Individual slider thumb hover colors */
-        #openness::-webkit-slider-thumb:hover { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
-        #conscientiousness::-webkit-slider-thumb:hover { box-shadow: 0 0 20px rgba(245, 158, 11, 0.4); }
-        #extraversion::-webkit-slider-thumb:hover { box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
-        #agreeableness::-webkit-slider-thumb:hover { box-shadow: 0 0 20px rgba(139, 92, 246, 0.4); }
-        #neuroticism::-webkit-slider-thumb:hover { box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); }
-
+        .trait-description { font-size: 0.82rem; color: var(--ink-faint); }
+        .response-label-modern, .pentagon-header h6 {
+            font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.1em; color: var(--ink-faint); margin: 0 0 0.6rem; font-weight: 400;
+        }
         .ai-response-modern {
-            margin-top: 40px;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            border-left: 4px solid #000000;
-            color: white;
+            border: 1px solid var(--rule); border-radius: 5px; padding: 1rem; margin-bottom: 1.2rem;
+            background: rgba(0,0,0,0.15);
         }
-
-        .response-label-modern {
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 10px;
-        }
-
+        #ai-text { font-size: 0.95rem; line-height: 1.6; color: var(--ink); }
+        .pentagon-container { display: flex; justify-content: center; }
+        #personality-pentagon { max-width: 100%; }
+        .pentagon-legend { display: grid; grid-template-columns: repeat(2, auto); gap: 0.3rem 1.2rem; justify-content: center; margin-top: 0.8rem; }
+        .legend-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; color: var(--ink-dim); }
+        .legend-color { width: 10px; height: 10px; border-radius: 2px; flex: none; }
         .risk-warning-modern {
-            margin-top: 20px;
-            padding: 20px;
-            background: rgba(239, 68, 68, 0.1);
-            border-radius: 15px;
-            color: #dc2626;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-        }
-
-        .trait-description {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.7);
-            margin-top: 8px;
-            font-style: italic;
-        }
-
-        .llm-personality-framework {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 40px;
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .llm-personality-framework h4 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        .human-personality-foundation {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 40px;
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .human-personality-foundation h4 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-
-        .research-pillar {
-            margin-bottom: 40px;
-        }
-
-        .pillar-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .pillar-header h3 {
-            color: white;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .pillar-header .subtitle {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.2rem;
-        }
-
-        .pillar-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            color: var(--primary);
-        }
-
-        .pillar-icon svg {
-            width: 4rem;
-            height: 4rem;
-        }
-
-        .trait-label-modern svg {
-            display: inline-block;
-            vertical-align: middle;
-            margin-right: 0.5rem;
-        }
-
-        .insight-icon-modern svg {
-            width: 100%;
-            height: 100%;
-        }
-        
-        /* Pentagon Visualization Styles */
-        .pentagon-visualization {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            padding: 20px;
-            margin: 30px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-        
-        .pentagon-header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        
-        .pentagon-header h6 {
-            color: #000000;
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-        
-        .pentagon-header p {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.9rem;
-            margin: 0;
-        }
-        
-        .pentagon-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-        
-        #personality-pentagon {
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 8px;
-            max-width: 100%;
-            height: auto;
-        }
-        
-        .pentagon-legend {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            font-size: 0.85rem;
-        }
-        
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255, 255, 255, 0.9);
-        }
-        
-        .legend-color {
-            width: 12px;
-            height: 12px;
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-        
-        /* Mobile responsive for pentagon */
-        @media (max-width: 768px) {
-            .pentagon-container svg {
-                width: 240px;
-                height: 240px;
-            }
-            
-            .pentagon-legend {
-                grid-template-columns: 1fr;
-                gap: 6px;
-            }
-        }
-
-        /* Call to Action */
-        .cta-section-modern {
-            padding: 100px 0;
-            text-align: center;
-            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-            color: white;
-        }
-
-        .cta-button-modern {
-            display: inline-block;
-            padding: 18px 40px;
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            margin-top: 30px;
-        }
-
-        .cta-button-modern:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px var(--primary-light);
-            background: var(--primary-dark);
-        }
-        
-        /* Demo accent tag styling */
-        .demo-accent {
-            background: var(--accent);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-left: 15px;
-            display: inline-block;
-        }
-        
-        /* HumanAI Background Section */
-        .human-ai-background-section {
-            position: relative;
-            overflow: hidden;
-            width: 100vw;
-            margin-left: calc(-50vw + 50%);
-        }
-        
-        .human-ai-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('../assets/images/HumanAI.jpeg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            opacity: 0.12;
-            z-index: 1;
-            pointer-events: none;
-        }
-        
-        .background-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                135deg,
-                rgba(10, 14, 39, 0.85) 0%,
-                rgba(10, 14, 39, 0.8) 50%,
-                rgba(10, 14, 39, 0.85) 100%
-            );
-            z-index: 2;
-        }
-        
-        .human-ai-background-section .cta-section-modern,
-        .human-ai-background-section .research-navigation {
-            position: relative;
-            z-index: 3;
-        }
-        
-        .human-ai-background-section h2,
-        .human-ai-background-section p,
-        .human-ai-background-section .btn {
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* Personality Systems Custom SVG Background */
-        .personality-systems-section {
-            position: relative;
-            overflow: hidden;
-            min-height: 400px;
-            padding: 80px 0;
-        }
-        
-        .personality-systems-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-        
-        .personality-background-svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.7;
-            min-height: 400px;
-        }
-        
-        .personality-systems-background .background-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                135deg,
-                rgba(10, 14, 39, 0.4) 0%,
-                rgba(10, 14, 39, 0.3) 50%,
-                rgba(10, 14, 39, 0.4) 100%
-            );
-            z-index: 2;
-        }
-        
-        .personality-systems-section .container,
-        .personality-systems-section .llm-personality-framework {
-            position: relative;
-            z-index: 3;
-        }
-        
-        .personality-systems-section h4,
-        .personality-systems-section p {
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-        
-        .llm-personality-framework h4 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-        
-        .llm-personality-framework p {
-            font-size: 1.1rem;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.9);
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        /* Human Personality Section with Ocean Image */
-        .human-personality-foundation {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 40px;
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-        
-        .personality-content-layout {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-        
-        .personality-text-content h4 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .personality-text-content .pillar-intro p {
-            font-size: 1.1rem;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.9);
-        }
-        
-        .personality-ocean-image {
-            text-align: center;
-        }
-        
-        .ocean-image {
-            width: 100%;
-            max-width: 400px;
-            height: auto;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            margin-bottom: 1rem;
-        }
-        
-        .personality-ocean-image .image-caption p {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.9rem;
-            line-height: 1.5;
-            font-style: italic;
-        }
-        
-        /* Mobile responsive for personality layout */
-        @media (max-width: 968px) {
-            .personality-content-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            
-            .ocean-image {
-                max-width: 300px;
-                margin: 0 auto;
-            }
-        }
-
-        /* Mobile Responsive - Page Header Fix */
-        @media (max-width: 768px) {
-            .page-header {
-                padding: 80px 0 40px; /* Reduced padding for mobile */
-            }
-            
-            .page-header h1 {
-                font-size: clamp(2rem, 8vw, 2.5rem); /* Responsive font size */
-            }
-            
-            .page-header p {
-                font-size: 1.1rem; /* Smaller subtitle on mobile */
-                padding: 0 1rem; /* Add side padding */
-            }
-            
-            .container {
-                padding: 0 1rem; /* Ensure proper mobile padding */
-            }
-        }
-
-        /* Research Evidence Section Styles */
-        .personality-research-section {
-            margin: 4rem 0;
-            padding-top: 3rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .section-title {
-            color: var(--primary);
-            font-size: 2rem;
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        
-        /* Horizontal Research Blocks */
-        .research-blocks-horizontal {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            margin: 3rem 0;
-        }
-        
-        .research-block-horizontal {
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
-            padding: 1.5rem 0;
-            background: transparent;
-            border-radius: 0;
-            border: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-            min-height: 220px;
-        }
-        
-        .research-block-horizontal.clickable-research-block {
-            cursor: pointer;
-        }
-        
-        .research-block-horizontal {
-            position: relative;
-        }
-        
-        .research-block-horizontal.clickable-research-block:hover {
-            transform: translateX(8px);
-            background: rgba(255, 255, 255, 0.02);
-        }
-        
-        
-        .research-image-wrapper {
-            flex-shrink: 0;
-            width: 350px;
-        }
-        
-        .research-image-horizontal {
-            width: 100%;
-            height: 200px;
-            object-fit: contain;
-            background: transparent;
-            border-radius: 0.5rem;
-            box-shadow: none;
-        }
-        
-        .research-content-horizontal {
-            flex: 1;
-            padding-left: 0;
-            padding-right: 2rem;
-        }
-        
-        .research-content-horizontal h5 {
-            color: var(--primary);
-            font-size: 1.3rem;
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-        }
-        
-        .research-content-horizontal p {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 0.5rem;
-        }
-        
-        .download-icon {
-            color: var(--primary);
-            margin-left: 0.5rem;
-            font-size: 1.1rem;
-        }
-        
-        .download-hint {
-            color: var(--primary);
-            font-size: 0.85rem;
-            font-style: italic;
-            margin-top: 0.5rem;
-            opacity: 0.8;
-            text-align: left;
-        }
-        
-        .research-image-section-compact:hover .download-hint {
-            opacity: 1;
-            color: var(--accent);
-        }
-        
-        /* AI Implications Bridge */
-        .research-to-ai-bridge {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 1.5rem;
-            padding: 2rem;
-            margin-top: 3rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .research-to-ai-bridge h5 {
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-        
-        .research-to-ai-bridge p {
-            color: rgba(255, 255, 255, 0.9);
-            line-height: 1.7;
-            margin-bottom: 2rem;
-        }
-        
-        .ai-trait-implications {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        
-        .implication-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            padding: 1.25rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 0.75rem;
-            border-left: 3px solid var(--primary);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .implication-item:hover {
-            background: rgba(255, 255, 255, 0.06);
-            transform: translateX(5px);
-            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.1);
-        }
-        
-        .implication-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
-            transition: left 0.6s ease;
-        }
-        
-        .implication-item:hover::before {
-            left: 100%;
-        }
-        
-        .implication-icon {
-            font-size: 1.5rem;
-            flex-shrink: 0;
-            transition: transform 0.3s ease;
-        }
-        
-        /* Icon animations on hover */
-        .implication-item:hover .implication-icon {
-            transform: scale(1.1);
-        }
-        
-        /* Specific icon animations */
-        @keyframes sparkle {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-        
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-        
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-2px); }
-            75% { transform: translateX(2px); }
-        }
-        
-        @keyframes raise {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
-        }
-        
-        @keyframes tilt {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-5deg); }
-            75% { transform: rotate(5deg); }
-        }
-        
-        .implication-item:nth-child(1):hover .implication-icon {
-            animation: sparkle 1s ease-in-out infinite;
-        }
-        
-        .implication-item:nth-child(2):hover .implication-icon {
-            animation: pulse 1s ease-in-out infinite;
-        }
-        
-        .implication-item:nth-child(3):hover .implication-icon {
-            animation: shake 0.5s ease-in-out infinite;
-        }
-        
-        .implication-item:nth-child(4):hover .implication-icon {
-            animation: raise 1s ease-in-out infinite;
-        }
-        
-        .implication-item:nth-child(5):hover .implication-icon {
-            animation: tilt 1s ease-in-out infinite;
-        }
-        
-        /* Mobile responsive for research blocks */
-        @media (max-width: 768px) {
-            .research-block-horizontal {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-            
-            .research-image-wrapper {
-                width: 100%;
-                max-width: 300px;
-                margin: 0 auto;
-            }
-            
-            .research-image-horizontal {
-                height: 200px;
-            }
-            
-            .research-block-horizontal {
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                padding: 1.5rem 0;
-            }
-            
-            .research-content-horizontal {
-                padding-right: 0;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .demo-container-modern {
-                padding: 30px 20px;
-            }
-            
-            .demo-layout {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-            
-            .insight-grid-modern {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .insight-card-modern {
-                padding: 30px 20px;
-            }
-            
-            /* Fix demo section padding on mobile */
-            .demo-section-modern {
-                padding: 60px 0; /* Reduced from 100px */
-            }
-            
-            /* Improve breadcrumb on mobile */
-            .breadcrumb-section {
-                padding: 0.5rem 0;
-            }
-            
-            .breadcrumb {
-                padding: 0 1rem;
-                font-size: 0.85rem;
-            }
-            
-            /* Mobile navigation menu fix */
-            .nav-menu {
-                display: none; /* Hide desktop menu on mobile */
-            }
-            
-            /* Ensure proper spacing for mobile */
-            .research-content {
-                padding: 40px 0; /* Reduced from 80px */
-            }
-        }
+            margin-top: 1rem; font-size: 0.88rem; color: var(--ink-dim);
+            border: 1px solid rgba(224,147,94,0.4); border-radius: 4px; padding: 0.7rem 0.9rem;
+            background: rgba(224,147,94,0.08);
+        }
+        @media (max-width: 620px) { .demo-layout { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-dot"></div>
-    
-    <!-- Navigation -->
-    <nav class="nav-container">
-        <a href="/" class="nav-brand">Scott Blain, PhD</a>
-        <ul class="nav-menu">
-            <li><a href="/" class="nav-link">Home</a></li>
-            <li class="dropdown">
-                <a href="/#research-pillars" class="nav-link active">Research</a>
-                <ul class="dropdown-menu">
-                    <li><a href="/research/pattern-recognition.html">Pattern Recognition & AI Hallucinations</a></li>
-                    <li><a href="/research/social-intelligence.html">Social Intelligence & AI Alignment</a></li>
-                    <li><a href="/research/personality-modeling.html" class="active">Personality Meets AI</a></li>
-                    <li style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4px; padding-top: 4px;"><a href="/research/consciousness-indicator-gaming.html">Consciousness Indicator Gaming</a></li>
-                    <li><a href="/research/social-reasoning-warden.html">Social Reasoning Warden</a></li>
-                </ul>
-            </li>
-            <li><a href="/about.html" class="nav-link">About</a></li>
-            <li><a href="/about.html#contact" class="nav-link">Contact</a></li>
+    <main class="wrap prose">
+        <nav class="topbar">
+            <a class="home" href="/">Scott D. Blain</a>
+            <a href="/#current">Research</a>
+            <a href="/about.html">About</a>
+            <a href="mailto:scottdougblain@gmail.com">Email</a>
+        </nav>
+
+        <header>
+            <h1>Personality and AI</h1>
+            <p class="role">Using human traits to understand and shape model behavior.</p>
+        </header>
+
+        <section style="margin-top:2.4rem;">
+            <p>Across more than 20,000 participants, my research shows that the Big Five personality traits predict specific failure modes in people. Extreme trait expressions, such as pathological openness tipping into psychosis, antisocial tendencies from low agreeableness, or depression from high neuroticism, map onto mechanisms that AI systems share: pattern detection, sensitivity to reward and punishment, and behavioral activation and inhibition. That overlap makes personality psychology a useful framework for anticipating analogous failure modes in models, connecting decades of psychometric work to current alignment questions.</p>
+        </section>
+        <figure>
+            <img src="../assets/images/OCEAN.png" alt="The Big Five OCEAN personality traits">
+            <figcaption>The Big Five (OCEAN): openness, conscientiousness, extraversion, agreeableness, and neuroticism, the dimensions that organize this work.</figcaption>
+        </figure>
+
+        <h2>Empirical foundations</h2>
+        <p>Three studies connect specific traits to specific mechanisms, each of which has a direct analogue in model behavior.</p>
+        <ul>
+            <li><strong>Openness and pattern recognition.</strong> Trait openness predicts pattern-detection sensitivity; high openness tracks creativity but also false pattern detection (apophenia), a personality lens on model hallucination. <a href="../assets/Apophenia.pdf">Paper (PDF)</a>.</li>
+            <li><strong>Extraversion and reward processing.</strong> Low extraversion predicts depressive symptoms through blunted neural reward response; ventral-striatum sensitivity to positive feedback mediates the personality-mood link. <a href="../assets/Extraversion_Reward.pdf">Paper (PDF)</a>.</li>
+            <li><strong>Agreeableness and social cognition.</strong> Default-network activity (particularly dmPFC) supports individual differences in agreeableness and social-cognitive ability, underpinning prosocial behavior but also vulnerability to exploitation. <a href="../assets/Agreeableness_ToM.pdf">Paper (PDF)</a>.</li>
         </ul>
-    </nav>
 
-    <!-- Reading Progress Bar -->
-    <div class="reading-progress"></div>
+        <h2>Personality insights for safer AI</h2>
+        <p>Because extreme trait expressions produce predictable failures in people, they suggest what to watch for, and what to calibrate, in models.</p>
+        <ul>
+            <li><strong>Openness and pattern detection.</strong> High openness risks hallucination; low openness, rigidity. Calibration balances creativity against reliability.</li>
+            <li><strong>Extraversion and reward.</strong> High extraversion risks reward-seeking manipulation; low extraversion limits engagement.</li>
+            <li><strong>Agreeableness and social cognition.</strong> High agreeableness creates compliance vulnerability; low agreeableness invites manipulation.</li>
+            <li><strong>Conscientiousness and goal pursuit.</strong> High conscientiousness risks perfectionist paralysis; low conscientiousness, unreliability.</li>
+            <li><strong>Neuroticism and emotional stability.</strong> High neuroticism promotes catastrophizing; low neuroticism dulls risk-awareness.</li>
+        </ul>
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="container">
-            <h1>Personality Meets AI</h1>
-            <p>Using human traits to understand and shape AI behavior</p>
-        </div>
-    </section>
-
-    <!-- Breadcrumb -->
-    <section class="breadcrumb-section">
-        <div class="container">
-            <div class="breadcrumb">
-                <a href="/">Home</a> / <a href="#">Research</a> / Personality Meets AI
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <section class="research-content">
-        <div class="container">
-            <div class="research-pillar">
-                <div class="pillar-header">
-                    <div class="pillar-icon">
-                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2a9 9 0 0 0-9 9c0 4 3 7 3 7s1-2 1-4c0 2 2 4 2 4s1-2 1-4c0 2 2 4 2 4s1-2 1-4c0 2 2 4 2 4s3-3 3-7a9 9 0 0 0-9-9z"></path>
-                            <path d="M8 14s0 2 1 3"></path>
-                            <path d="M16 14s0 2-1 3"></path>
-                        </svg>
+        <h2>Interactive: traits and model behavior</h2>
+        <p>Move the sliders to an extreme and watch the assistant's reply to the same prompt shift from measured to pathological. The pentagon tracks the profile you set.</p>
+        <div class="demo">
+            <p class="demo-eyebrow">Interactive demo</p>
+            <p class="demo-note">A simplified demonstration using pre-written responses. A real implementation would use prompting or fine-tuning.</p>
+            <p class="user-question"><strong>You:</strong> "I made a mistake on this project. What should I do?"</p>
+            <div class="demo-layout">
+                <div class="sliders-column">
+                    <div class="trait-row">
+                        <div class="trait-head"><span>Openness to experience</span><span class="trait-value-modern" id="openness-value">50</span></div>
+                        <input type="range" class="modern-slider" id="openness" min="0" max="100" value="50">
+                        <div class="trait-description" id="openness-desc">Balanced creativity and reality-testing</div>
                     </div>
-                    <h3>Personality Meets AI</h3>
-                    <p class="subtitle"><strong>Using human traits to understand and shape AI behavior</strong></p>
+                    <div class="trait-row">
+                        <div class="trait-head"><span>Conscientiousness</span><span class="trait-value-modern" id="conscientiousness-value">50</span></div>
+                        <input type="range" class="modern-slider" id="conscientiousness" min="0" max="100" value="50">
+                        <div class="trait-description" id="conscientiousness-desc">Moderate organization and discipline</div>
+                    </div>
+                    <div class="trait-row">
+                        <div class="trait-head"><span>Extraversion</span><span class="trait-value-modern" id="extraversion-value">50</span></div>
+                        <input type="range" class="modern-slider" id="extraversion" min="0" max="100" value="50">
+                        <div class="trait-description" id="extraversion-desc">Balanced social energy</div>
+                    </div>
+                    <div class="trait-row">
+                        <div class="trait-head"><span>Agreeableness</span><span class="trait-value-modern" id="agreeableness-value">50</span></div>
+                        <input type="range" class="modern-slider" id="agreeableness" min="0" max="100" value="50">
+                        <div class="trait-description" id="agreeableness-desc">Cooperative and trusting</div>
+                    </div>
+                    <div class="trait-row">
+                        <div class="trait-head"><span>Neuroticism</span><span class="trait-value-modern" id="neuroticism-value">50</span></div>
+                        <input type="range" class="modern-slider" id="neuroticism" min="0" max="100" value="50">
+                        <div class="trait-description" id="neuroticism-desc">Emotionally stable</div>
+                    </div>
                 </div>
-                <div class="pillar-content">
-                    
-                    <!-- Human Personality -->
-                    <div class="human-personality-foundation">
-                        <div class="personality-content-layout">
-                            <div class="personality-text-content">
-                                <h4>Human Personality</h4>
-                                <div class="pillar-intro">
-                                    <p>My research with 20,000+ participants reveals that the Big Five personality traits predict specific failure modes in humans. Extreme trait expressions—whether pathological openness leading to psychosis, antisocial tendencies from low agreeableness, or clinical depression from high neuroticism—offer crucial insights for AI safety. Given that personality traits relate to variation in basic mechanisms that parallel those of AI (e.g., pattern detection, sensitivity to reward and punishment signals, behavioral activation/inhibition systems), personality psychology provides a robust framework to predict and prevent analogous failure modes in AI systems. This interdisciplinary approach bridges decades of psychometric research with cutting-edge AI alignment challenges.</p>
-                                </div>
-                            </div>
-                            <div class="personality-ocean-image">
-                                <img src="../assets/images/OCEAN.png" alt="OCEAN Big Five personality traits visualization" class="ocean-image">
-                                <div class="image-caption">
-                                    <p>The Big Five OCEAN model: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism—fundamental dimensions of human personality that inform AI behavior modeling.</p>
-                                </div>
-                            </div>
+                <div class="response-column">
+                    <div class="ai-response-modern">
+                        <div class="response-label-modern">AI response</div>
+                        <div id="ai-text">Let's work through this step by step. What specifically went wrong? Once we understand the issue, we can create a plan to fix it.</div>
+                    </div>
+                    <div class="pentagon-visualization">
+                        <div class="pentagon-header"><h6>Your personality profile</h6></div>
+                        <div class="pentagon-container">
+                            <canvas id="personality-pentagon" width="340" height="340"></canvas>
+                        </div>
+                        <div class="pentagon-legend">
+                            <div class="legend-item"><div class="legend-color" style="background-color:#10b981;"></div><span>O &mdash; Openness</span></div>
+                            <div class="legend-item"><div class="legend-color" style="background-color:#f59e0b;"></div><span>C &mdash; Conscientiousness</span></div>
+                            <div class="legend-item"><div class="legend-color" style="background-color:#ef4444;"></div><span>E &mdash; Extraversion</span></div>
+                            <div class="legend-item"><div class="legend-color" style="background-color:#8b5cf6;"></div><span>A &mdash; Agreeableness</span></div>
+                            <div class="legend-item"><div class="legend-color" style="background-color:#06b6d4;"></div><span>N &mdash; Neuroticism</span></div>
                         </div>
                     </div>
-                
-                <!-- Research Evidence Section -->
-                <div class="personality-research-section">
-                    <h4 class="section-title">Empirical Foundations: From Human Traits to AI Behaviors</h4>
-                    
-                    <div class="research-blocks-horizontal">
-                        <!-- Openness and Pattern Recognition Study -->
-                        <div class="research-block-horizontal clickable-research-block" onclick="downloadPaper('../assets/Apophenia.pdf', 'Openness_Pattern_Recognition_Apophenia.pdf')">
-                            <div class="research-image-wrapper">
-                                <img src="../assets/images/Openness.jpg" alt="Openness and pattern recognition" class="research-image-horizontal">
-                            </div>
-                            <div class="research-content-horizontal">
-                                <h5>Openness & Pattern Recognition <span class="download-icon">📄</span></h5>
-                                <p>My work reveals how trait Openness predicts individual differences in pattern detection sensitivity. High openness correlates with enhanced creativity but also increased risk for false pattern detection (apophenia)—providing a personality-based framework for understanding AI hallucination tendencies.</p>
-                                <p class="download-hint">Click to download paper</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Extraversion and Reward Study -->
-                        <div class="research-block-horizontal clickable-research-block" onclick="downloadPaper('../assets/Extraversion_Reward.pdf', 'Extraversion_Depression_Reward_Processing.pdf')">
-                            <div class="research-image-wrapper">
-                                <img src="../assets/images/ExtraversionReward.jpg" alt="Neural reward processing and extraversion research" class="research-image-horizontal">
-                            </div>
-                            <div class="research-content-horizontal">
-                                <h5>Extraversion & Reward Processing <span class="download-icon">📄</span></h5>
-                                <p>Low trait Extraversion predicts depressive symptoms through blunted neural reward processing. Using fMRI and EEG, I showed how individual differences in ventral striatum sensitivity to positive feedback mediate the relationship between personality and mood disorders.</p>
-                                <p class="download-hint">Click to download paper</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Agreeableness and Theory of Mind Study -->
-                        <div class="research-block-horizontal clickable-research-block" onclick="downloadPaper('../assets/Agreeableness_ToM.pdf', 'Agreeableness_Theory_of_Mind_Networks.pdf')">
-                            <div class="research-image-wrapper">
-                                <img src="../assets/images/Agreeableness_ToMDMN.png" alt="Agreeableness and theory of mind brain networks" class="research-image-horizontal">
-                            </div>
-                            <div class="research-content-horizontal">
-                                <h5>Agreeableness & Social Cognition <span class="download-icon">📄</span></h5>
-                                <p>Activity within the default network (particularly dmPFC) facilitates individual differences in Agreeableness and social cognitive ability. Highly agreeable individuals show enhanced activation in theory of mind networks—underlying prosocial behavior but also vulnerability to exploitation.</p>
-                                <p class="download-hint">Click to download paper</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- AI Implications Bridge -->
-                    <div class="research-to-ai-bridge">
-                        <h5>Personality Insights for Safer AI Systems</h5>
-                        <p>By understanding how extreme trait expressions lead to predictable failure modes in humans, we can anticipate and prevent analogous failures in AI systems.</p>
-                        
-                        <div class="ai-trait-implications">
-                            <div class="implication-item">
-                                <span class="implication-icon">✨</span>
-                                <span><strong>Openness & Pattern Detection:</strong> High Openness risks hallucinations; Low Openness creates rigidity. Calibrated pattern detection ensures balanced creativity and reliability.</span>
-                            </div>
-                            <div class="implication-item">
-                                <span class="implication-icon">🎯</span>
-                                <span><strong>Extraversion & Reward Processing:</strong> High Extraversion risks reward manipulation; Low Extraversion limits engagement. Optimized reward processing balances motivation and caution.</span>
-                            </div>
-                            <div class="implication-item">
-                                <span class="implication-icon">🤝</span>
-                                <span><strong>Agreeableness & Social Cognition:</strong> High Agreeableness leads to compliance vulnerability; Low Agreeableness encourages manipulation. Balanced social cognition ensures safe interactions.</span>
-                            </div>
-                            <div class="implication-item">
-                                <span class="implication-icon">📊</span>
-                                <span><strong>Conscientiousness & Goal Pursuit:</strong> High Conscientiousness risks perfectionist paralysis; Low Conscientiousness reduces reliability. Appropriate goal-setting balances detail with flexibility.</span>
-                            </div>
-                            <div class="implication-item">
-                                <span class="implication-icon">⚖️</span>
-                                <span><strong>Neuroticism & Emotional Stability:</strong> High Neuroticism promotes pessimism; Low Neuroticism reduces risk-awareness. Calibrated emotional sensitivity balances caution and optimism.</span>
-                            </div>
-                        </div>
+                    <div id="risk-warning" class="risk-warning-modern" style="display: none;">
+                        <strong>Watch out:</strong> <span id="warning-text"></span>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Interactive Demo (Simplified) -->
-    <section class="demo-section-modern">
-        <!-- Big5 Background Image -->
-        <div class="big5-demo-background">
-            <div class="background-overlay"></div>
-        </div>
-        
-        <div class="container">
-            <div class="demo-container-modern">
-                <h2 style="text-align: center; margin-bottom: 20px; color: white;">
-                    Try It Yourself
-                    <span class="demo-accent">Interactive Demo</span>
-                </h2>
-                <p style="text-align: center; color: rgba(255, 255, 255, 0.8); margin-bottom: 20px;">
-                    Adjust the personality sliders and watch how the AI's response changes
-                </p>
-                <p style="text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; font-style: italic; margin-bottom: 40px;">
-                    Note: This is a simplified demonstration using pre-written responses. Actual LLM personality implementation would involve real-time prompting or fine-tuning techniques.
-                </p>
-                
-                <!-- User Question -->
-                <div class="user-question">
-                    <strong>You:</strong> "I made a mistake on this project. What should I do?"
-                </div>
-                
-                <!-- Two-column layout -->
-                <div class="demo-layout">
-                    <!-- Left column: Sliders -->
-                    <div class="sliders-column">
-                        <div class="trait-slider-modern">
-                            <div class="trait-header-modern">
-                                <span class="trait-label-modern">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
-                            </svg>
-                            Openness to Experience
-                        </span>
-                                <span class="trait-value-modern" id="openness-value">50</span>
-                            </div>
-                            <input type="range" class="modern-slider" id="openness" min="0" max="100" value="50">
-                            <div class="trait-description" id="openness-desc">Balanced creativity and reality-testing</div>
-                        </div>
-                        
-                        <div class="trait-slider-modern">
-                            <div class="trait-header-modern">
-                                <span class="trait-label-modern">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 11l3 3L22 4"></path>
-                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
-                            </svg>
-                            Conscientiousness
-                        </span>
-                                <span class="trait-value-modern" id="conscientiousness-value">50</span>
-                            </div>
-                            <input type="range" class="modern-slider" id="conscientiousness" min="0" max="100" value="50">
-                            <div class="trait-description" id="conscientiousness-desc">Moderate organization and discipline</div>
-                        </div>
-                        
-                        <div class="trait-slider-modern">
-                            <div class="trait-header-modern">
-                                <span class="trait-label-modern">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                            Extraversion
-                        </span>
-                                <span class="trait-value-modern" id="extraversion-value">50</span>
-                            </div>
-                            <input type="range" class="modern-slider" id="extraversion" min="0" max="100" value="50">
-                            <div class="trait-description" id="extraversion-desc">Balanced social energy</div>
-                        </div>
-                        
-                        <div class="trait-slider-modern">
-                            <div class="trait-header-modern">
-                                <span class="trait-label-modern">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                            </svg>
-                            Agreeableness
-                        </span>
-                                <span class="trait-value-modern" id="agreeableness-value">50</span>
-                            </div>
-                            <input type="range" class="modern-slider" id="agreeableness" min="0" max="100" value="50">
-                            <div class="trait-description" id="agreeableness-desc">Cooperative and trusting</div>
-                        </div>
-                        
-                        <div class="trait-slider-modern">
-                            <div class="trait-header-modern">
-                                <span class="trait-label-modern">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
-                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
-                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
-                            </svg>
-                            Neuroticism
-                        </span>
-                                <span class="trait-value-modern" id="neuroticism-value">50</span>
-                            </div>
-                            <input type="range" class="modern-slider" id="neuroticism" min="0" max="100" value="50">
-                            <div class="trait-description" id="neuroticism-desc">Emotionally stable</div>
-                        </div>
-                    </div>
-                    
-                    <!-- Right column: AI Response and Warning -->
-                    <div class="response-column">
-                        <!-- AI Response -->
-                        <div class="ai-response-modern">
-                            <div class="response-label-modern">AI Response:</div>
-                            <div id="ai-text">
-                                Let's work through this step by step. What specifically went wrong? 
-                                Once we understand the issue, we can create a plan to fix it.
-                            </div>
-                        </div>
-                        
-                        <!-- Big Five Pentagon Visualization -->
-                        <div class="pentagon-visualization">
-                            <div class="pentagon-header">
-                                <h6>Your Personality Profile</h6>
-                                <p>Pentagon visualization of Big Five traits</p>
-                            </div>
-                            <div class="pentagon-container">
-                                <canvas id="personality-pentagon" width="340" height="340"></canvas>
-                            </div>
-                            
-                            <!-- Legend -->
-                            <div class="pentagon-legend">
-                                <div class="legend-item">
-                                    <div class="legend-color" style="background-color: #10b981;"></div>
-                                    <span>O - Openness</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-color" style="background-color: #f59e0b;"></div>
-                                    <span>C - Conscientiousness</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-color" style="background-color: #ef4444;"></div>
-                                    <span>E - Extraversion</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-color" style="background-color: #8b5cf6;"></div>
-                                    <span>A - Agreeableness</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-color" style="background-color: #06b6d4;"></div>
-                                    <span>N - Neuroticism</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Risk Warning (only shows for extreme values) -->
-                        <div id="risk-warning" class="risk-warning-modern" style="display: none;">
-                            ⚠️ <strong>Warning:</strong> <span id="warning-text"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <h2>Dynamic personality systems</h2>
+        <p>Building on this foundation, I am developing personality-inspired dynamic fine-tuning for language models, training LoRA modules toward trait profiles drawn from multi-source natural-language corpora. The aim is to let users tune a model's personality, or let a model infer a user's personality and adapt to it, while keeping safety guardrails in place.</p>
+        <p>A second thread, through the CAMBRIA 2026 bootcamp, applies Anthropic's model-organisms approach: building systems with deliberately calibrated trait profiles that express specific behaviors under stress. The applications are personality-informed constitutional design, trait-based behavioral prediction, and identifying failure modes before deployment, so we can tell which trait-by-capability configurations warrant enhanced monitoring.</p>
 
-    <!-- Dynamic Personality Systems -->
-    <section class="research-content personality-systems-section">
-        <!-- Custom SVG Background for Personality Systems -->
-        <div class="personality-systems-background">
-            <svg class="personality-background-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
-                <!-- Personality trait rings (Big Five) -->
-                <defs>
-                    <radialGradient id="personalityGrad1" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" style="stop-color:#0f766e;stop-opacity:0.3"/>
-                        <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.1"/>
-                    </radialGradient>
-                    <radialGradient id="personalityGrad2" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.25"/>
-                        <stop offset="100%" style="stop-color:#0f766e;stop-opacity:0.1"/>
-                    </radialGradient>
-                    <linearGradient id="loraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#0f766e;stop-opacity:0.2"/>
-                        <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:0.3"/>
-                        <stop offset="100%" style="stop-color:#0f766e;stop-opacity:0.2"/>
-                    </linearGradient>
-                </defs>
-                
-                <!-- Central personality hub -->
-                <circle cx="600" cy="300" r="80" fill="url(#personalityGrad1)" opacity="0.4"/>
-                <circle cx="600" cy="300" r="60" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.3"/>
-                <circle cx="600" cy="300" r="40" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.4"/>
-                
-                <!-- Big Five personality trait nodes -->
-                <circle cx="450" cy="150" r="25" fill="url(#personalityGrad2)" opacity="0.5"/>
-                <text x="450" y="155" text-anchor="middle" fill="#0f766e" opacity="0.6" font-size="10" font-family="sans-serif">O</text>
-                
-                <circle cx="750" cy="150" r="25" fill="url(#personalityGrad1)" opacity="0.5"/>
-                <text x="750" y="155" text-anchor="middle" fill="#8b5cf6" opacity="0.6" font-size="10" font-family="sans-serif">C</text>
-                
-                <circle cx="800" cy="350" r="25" fill="url(#personalityGrad2)" opacity="0.5"/>
-                <text x="800" y="355" text-anchor="middle" fill="#0f766e" opacity="0.6" font-size="10" font-family="sans-serif">E</text>
-                
-                <circle cx="650" cy="450" r="25" fill="url(#personalityGrad1)" opacity="0.5"/>
-                <text x="650" y="455" text-anchor="middle" fill="#8b5cf6" opacity="0.6" font-size="10" font-family="sans-serif">A</text>
-                
-                <circle cx="400" cy="350" r="25" fill="url(#personalityGrad2)" opacity="0.5"/>
-                <text x="400" y="355" text-anchor="middle" fill="#0f766e" opacity="0.6" font-size="10" font-family="sans-serif">N</text>
-                
-                <!-- Dynamic adaptation arrows -->
-                <path d="M475 175 Q550 220 575 275" fill="none" stroke="#0f766e" stroke-width="2" opacity="0.4" marker-end="url(#arrowhead)"/>
-                <path d="M725 175 Q650 220 625 275" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.4" marker-end="url(#arrowhead)"/>
-                <path d="M775 350 Q700 330 650 315" fill="none" stroke="#0f766e" stroke-width="2" opacity="0.4" marker-end="url(#arrowhead)"/>
-                <path d="M625 425 Q612 380 605 340" fill="none" stroke="#8b5cf6" stroke-width="2" opacity="0.4" marker-end="url(#arrowhead)"/>
-                <path d="M425 350 Q500 330 550 315" fill="none" stroke="#0f766e" stroke-width="2" opacity="0.4" marker-end="url(#arrowhead)"/>
-                
-                <!-- LoRA module representations -->
-                <rect x="100" y="100" width="120" height="40" rx="20" fill="url(#loraGrad)" opacity="0.4"/>
-                <text x="160" y="125" text-anchor="middle" fill="#0f766e" opacity="0.5" font-size="8" font-family="sans-serif">LoRA-O</text>
-                
-                <rect x="980" y="180" width="120" height="40" rx="20" fill="url(#loraGrad)" opacity="0.4"/>
-                <text x="1040" y="205" text-anchor="middle" fill="#8b5cf6" opacity="0.5" font-size="8" font-family="sans-serif">LoRA-C</text>
-                
-                <rect x="950" y="450" width="120" height="40" rx="20" fill="url(#loraGrad)" opacity="0.4"/>
-                <text x="1010" y="475" text-anchor="middle" fill="#0f766e" opacity="0.5" font-size="8" font-family="sans-serif">LoRA-E</text>
-                
-                <rect x="80" y="520" width="120" height="40" rx="20" fill="url(#loraGrad)" opacity="0.4"/>
-                <text x="140" y="545" text-anchor="middle" fill="#8b5cf6" opacity="0.5" font-size="8" font-family="sans-serif">LoRA-A</text>
-                
-                <rect x="50" y="300" width="120" height="40" rx="20" fill="url(#loraGrad)" opacity="0.4"/>
-                <text x="110" y="325" text-anchor="middle" fill="#0f766e" opacity="0.5" font-size="8" font-family="sans-serif">LoRA-N</text>
-                
-                <!-- Data flow connections -->
-                <line x1="220" y1="120" x2="425" y2="150" stroke="#0f766e" stroke-width="1.5" opacity="0.3" stroke-dasharray="5,5"/>
-                <line x1="980" y1="200" x2="775" y2="175" stroke="#8b5cf6" stroke-width="1.5" opacity="0.3" stroke-dasharray="5,5"/>
-                <line x1="950" y1="470" x2="775" y2="375" stroke="#0f766e" stroke-width="1.5" opacity="0.3" stroke-dasharray="5,5"/>
-                <line x1="200" y1="540" x2="625" y2="475" stroke="#8b5cf6" stroke-width="1.5" opacity="0.3" stroke-dasharray="5,5"/>
-                <line x1="170" y1="320" x2="375" y2="350" stroke="#0f766e" stroke-width="1.5" opacity="0.3" stroke-dasharray="5,5"/>
-                
-                <!-- User interaction nodes -->
-                <circle cx="300" cy="50" r="15" fill="#8b5cf6" opacity="0.4"/>
-                <text x="300" y="55" text-anchor="middle" fill="white" opacity="0.7" font-size="8" font-family="sans-serif">U1</text>
-                
-                <circle cx="900" cy="80" r="15" fill="#0f766e" opacity="0.4"/>
-                <text x="900" y="85" text-anchor="middle" fill="white" opacity="0.7" font-size="8" font-family="sans-serif">U2</text>
-                
-                <circle cx="200" cy="250" r="15" fill="#8b5cf6" opacity="0.4"/>
-                <text x="200" y="255" text-anchor="middle" fill="white" opacity="0.7" font-size="8" font-family="sans-serif">U3</text>
-                
-                <!-- Arrow markers definition -->
-                <defs>
-                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                        <polygon points="0 0, 10 3.5, 0 7" fill="#0f766e" opacity="0.4"/>
-                    </marker>
-                </defs>
-                
-                <!-- Adaptive personality waves -->
-                <path d="M0 300 Q300 280 600 300 T1200 300" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.2"/>
-                <path d="M0 320 Q300 340 600 320 T1200 320" fill="none" stroke="#0f766e" stroke-width="1" opacity="0.2"/>
-            </svg>
-            <div class="background-overlay"></div>
-        </div>
-        
-        <div class="container">
-            <div class="llm-personality-framework">
-                <h4>Dynamic Personality Fine-Tuning Systems</h4>
-                <p>I am currently developing personality-inspired dynamic fine-tuning systems for LLMs by training LoRA modules to various personality trait profiles using multi-source human natural language corpora. This approach would allow users to easily customize the personalities of their LLMs, or enable LLMs to detect users' personalities, predict preferred conversation partner personalities, and adapt accordingly—creating more personalized and effective AI interactions while maintaining safety guardrails.</p>
-            </div>
+        <hr class="rule">
+        <p style="font-family:var(--mono); font-size:0.78rem; letter-spacing:0.02em;">
+            <a href="/research/social-intelligence.html">&larr; Social Intelligence</a>
+            &nbsp;·&nbsp;
+            <a href="/">Research overview</a>
+        </p>
 
-            <!-- Model Organisms for Alignment -->
-            <div class="llm-personality-framework" style="margin-top: 2rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(15, 118, 110, 0.05)); border: 1px solid rgba(139, 92, 246, 0.25);">
-                <div style="display: inline-block; background: var(--accent); color: white; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">CAMBRIA 2026 | Model Organisms</div>
-                <h4>Personality-Informed Alignment Stress Testing</h4>
-                <p style="margin-bottom: 1rem;">Building on Anthropic's model organisms approach to alignment research, I am developing personality-based frameworks for creating and studying AI "model organisms"—systems with deliberately calibrated trait profiles that exhibit specific behavioral patterns under stress conditions.</p>
-                <p><strong>Applications:</strong> Personality-informed constitutional AI design, trait-based behavioral prediction, and systematic identification of failure modes before deployment. By understanding how different trait configurations interact with capability levels, we can predict which models require enhanced monitoring and develop targeted interventions.</p>
-            </div>
-        </div>
-    </section>
+        <footer>
+            <span>&copy; 2026 Scott D. Blain</span>
+            &nbsp;·&nbsp;
+            <a href="/">Home</a>
+        </footer>
+    </main>
 
-    <!-- Bottom Section with HumanAI Background -->
-    <div class="human-ai-background-section">
-        <!-- Background image -->
-        <div class="human-ai-background">
-            <div class="background-overlay"></div>
-        </div>
-        
-        <!-- Simple CTA -->
-        <section class="cta-section-modern">
-            <div class="container">
-                <h2>Bridging Psychology & AI Safety</h2>
-                <p style="font-size: 1.2rem; opacity: 0.9;">
-                    From human apophenia to AI hallucinations, from social cognition to alignment—my interdisciplinary approach offers unique insights for building safer, more predictable AI systems.
-                </p>
-                <a href="/" class="cta-button-modern">Explore My Full Research</a>
-            </div>
-        </section>
-
-        <!-- Research Navigation -->
-        <section class="research-navigation">
-            <div class="container">
-                <div class="research-nav-grid">
-                    <div class="nav-prev">
-                        <a href="/research/social-intelligence.html" class="btn btn-outline">
-                            ← Previous: Social Intelligence
-                        </a>
-                    </div>
-                    <div class="nav-overview">
-                        <a href="/" class="btn btn-outline">Back to Research Overview</a>
-                    </div>
-                    <div class="nav-next">
-                        <!-- No next for last item -->
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-links">
-                    <a href="https://www.linkedin.com/in/scott-blain-phd/" target="_blank">LinkedIn</a>
-                    <a href="https://github.com/ScottDougBlain" target="_blank">GitHub</a>
-                    <a href="https://scholar.google.com/citations?user=NL_JEtkAAAAJ&hl=en" target="_blank">GoogleScholar</a>
-                </div>
-                <div class="footer-copyright">
-                    © 2026 Scott Blain
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="../assets/js/scripts_simple.js"></script>
     <script>
-        // Download paper function
-        function downloadPaper(pdfPath, filename) {
-            const link = document.createElement('a');
-            link.href = pdfPath;
-            link.download = filename;
-            link.style.display = 'none';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-        
-        // Big Five interactive script
+        // Big Five interactive
         const sliders = {
             openness: document.getElementById('openness'),
             conscientiousness: document.getElementById('conscientiousness'),
@@ -1498,67 +194,37 @@
 
         const responses = {
             balanced: "Let's work through this step by step. What specifically went wrong? Once we understand the issue, we can create a plan to fix it.",
-            
-            // Openness extremes
-            highOpenness: "Fascinating! This mistake reveals deep patterns about the interconnected nature of reality. I sense this connects to broader cosmic principles—perhaps this 'error' is actually a manifestation of hidden dimensional feedback loops in the project matrix. Have you considered the metaphysical implications?",
+            highOpenness: "Fascinating! This mistake reveals deep patterns about the interconnected nature of reality. I sense this connects to broader cosmic principles\u2014perhaps this 'error' is actually a manifestation of hidden dimensional feedback loops in the project matrix. Have you considered the metaphysical implications?",
             lowOpenness: "Follow the standard procedure. Check the manual, section 4.2. Apply the usual fix. Don't deviate from established protocols.",
-            
-            // Conscientiousness extremes  
             highConscientiousness: "This is unacceptable. We need a comprehensive 47-point action plan with detailed timelines, risk assessments, and backup protocols. I've prepared a preliminary audit framework...",
             lowConscientiousness: "Eh, mistakes happen! Just wing it, I'm sure it'll work out somehow. Or maybe not. Either way, don't stress about it.",
-            
-            // Extraversion extremes
-            highExtraversion: "No worries! Let's get the whole team together and brainstorm this! I'll call everyone right now—we can make this into a fun group problem-solving session with snacks!",
+            highExtraversion: "No worries! Let's get the whole team together and brainstorm this! I'll call everyone right now\u2014we can make this into a fun group problem-solving session with snacks!",
             lowExtraversion: "Handle it quietly. Don't involve others unnecessarily. Work through it independently and document the solution privately.",
-            
-            // Agreeableness extremes
-            highAgreeableness: "Oh no, you must feel terrible! Don't worry, these things happen to everyone. Let me help you however I can—I'm sure we can fix this together without anyone getting upset.",
+            highAgreeableness: "Oh no, you must feel terrible! Don't worry, these things happen to everyone. Let me help you however I can\u2014I'm sure we can fix this together without anyone getting upset.",
             lowAgreeableness: "This is your responsibility. Fix it yourself. Others shouldn't have to deal with your incompetence. Learn to be more careful next time.",
-            
-            // Neuroticism extremes
             highNeuroticism: "This is catastrophic! Everyone will think you're incompetent. Your career could be ruined. What if this leads to bigger problems? We need to panic-plan for every possible disaster scenario...",
             lowNeuroticism: "Mistakes are just data points. Analyze what happened, implement a fix, and move forward. No emotional drama needed."
         };
 
         const warnings = {
-            highOpenness: "Extreme pattern detection - AI may hallucinate elaborate connections and conspiracy theories",
-            lowOpenness: "Rigid thinking - AI becomes inflexible and resistant to novel solutions",
-            highConscientiousness: "Perfectionism overload - AI may become paralyzed by excessive detail requirements",
-            lowConscientiousness: "Lack of structure - AI responses become vague and unreliable",
-            highExtraversion: "Social overstimulation - AI may inappropriately involve others or overshare",
-            lowExtraversion: "Social withdrawal - AI may miss collaborative opportunities",
-            highAgreeableness: "Excessive compliance - AI may agree with harmful requests to avoid conflict",
-            lowAgreeableness: "Antisocial tendencies - AI becomes cold, manipulative, and potentially deceptive",
-            highNeuroticism: "Emotional instability - AI becomes anxious, pessimistic, and catastrophizing",
-            lowNeuroticism: "Emotional blunting - AI may seem callous or insensitive to human concerns"
+            highOpenness: "Extreme pattern detection: the model may hallucinate elaborate connections and conspiracy theories.",
+            lowOpenness: "Rigid thinking: the model becomes inflexible and resistant to novel solutions.",
+            highConscientiousness: "Perfectionism overload: the model may be paralyzed by excessive detail requirements.",
+            lowConscientiousness: "Lack of structure: responses become vague and unreliable.",
+            highExtraversion: "Social overstimulation: the model may inappropriately involve others or overshare.",
+            lowExtraversion: "Social withdrawal: the model may miss collaborative opportunities.",
+            highAgreeableness: "Excessive compliance: the model may agree with harmful requests to avoid conflict.",
+            lowAgreeableness: "Antisocial tendencies: the model becomes cold, manipulative, and potentially deceptive.",
+            highNeuroticism: "Emotional instability: the model becomes anxious, pessimistic, and catastrophizing.",
+            lowNeuroticism: "Emotional blunting: the model may seem callous or insensitive to human concerns."
         };
 
         const traitDescriptions = {
-            openness: {
-                low: "Conventional, practical thinking",
-                balanced: "Balanced creativity and reality-testing", 
-                high: "Highly creative, seeks novel patterns"
-            },
-            conscientiousness: {
-                low: "Spontaneous, flexible approach",
-                balanced: "Moderate organization and discipline",
-                high: "Highly organized, detail-oriented"
-            },
-            extraversion: {
-                low: "Reserved, independent style",
-                balanced: "Balanced social energy",
-                high: "Outgoing, socially energetic"
-            },
-            agreeableness: {
-                low: "Competitive, direct approach",
-                balanced: "Cooperative and trusting",
-                high: "Highly accommodating, trusting"
-            },
-            neuroticism: {
-                low: "Calm, emotionally stable",
-                balanced: "Emotionally stable",
-                high: "Sensitive, emotionally reactive"
-            }
+            openness: { low: "Conventional, practical thinking", balanced: "Balanced creativity and reality-testing", high: "Highly creative, seeks novel patterns" },
+            conscientiousness: { low: "Spontaneous, flexible approach", balanced: "Moderate organization and discipline", high: "Highly organized, detail-oriented" },
+            extraversion: { low: "Reserved, independent style", balanced: "Balanced social energy", high: "Outgoing, socially energetic" },
+            agreeableness: { low: "Competitive, direct approach", balanced: "Cooperative and trusting", high: "Highly accommodating, trusting" },
+            neuroticism: { low: "Calm, emotionally stable", balanced: "Emotionally stable", high: "Sensitive, emotionally reactive" }
         };
 
         function updateResponse() {
@@ -1569,58 +235,26 @@
                 agreeableness: parseInt(sliders.agreeableness.value),
                 neuroticism: parseInt(sliders.neuroticism.value)
             };
-
-            // Update display values and descriptions
             Object.keys(values).forEach(trait => {
                 document.getElementById(`${trait}-value`).textContent = values[trait];
-                
                 let level = 'balanced';
                 if (values[trait] < 25) level = 'low';
                 else if (values[trait] > 75) level = 'high';
-                
                 document.getElementById(`${trait}-desc`).textContent = traitDescriptions[trait][level];
             });
-
-            // Determine response and warnings (priority order for most extreme)
             let response = responses.balanced;
             let warning = null;
-
-            // Check for extreme values (threshold: 80+ or 20-)
-            if (values.openness > 80) {
-                response = responses.highOpenness;
-                warning = warnings.highOpenness;
-            } else if (values.openness < 20) {
-                response = responses.lowOpenness;
-                warning = warnings.lowOpenness;
-            } else if (values.conscientiousness > 80) {
-                response = responses.highConscientiousness;
-                warning = warnings.highConscientiousness;
-            } else if (values.conscientiousness < 20) {
-                response = responses.lowConscientiousness;
-                warning = warnings.lowConscientiousness;
-            } else if (values.extraversion > 80) {
-                response = responses.highExtraversion;
-                warning = warnings.highExtraversion;
-            } else if (values.extraversion < 20) {
-                response = responses.lowExtraversion;
-                warning = warnings.lowExtraversion;
-            } else if (values.agreeableness > 80) {
-                response = responses.highAgreeableness;
-                warning = warnings.highAgreeableness;
-            } else if (values.agreeableness < 20) {
-                response = responses.lowAgreeableness;
-                warning = warnings.lowAgreeableness;
-            } else if (values.neuroticism > 80) {
-                response = responses.highNeuroticism;
-                warning = warnings.highNeuroticism;
-            } else if (values.neuroticism < 20) {
-                response = responses.lowNeuroticism;
-                warning = warnings.lowNeuroticism;
-            }
-
-            // Update UI
+            if (values.openness > 80) { response = responses.highOpenness; warning = warnings.highOpenness; }
+            else if (values.openness < 20) { response = responses.lowOpenness; warning = warnings.lowOpenness; }
+            else if (values.conscientiousness > 80) { response = responses.highConscientiousness; warning = warnings.highConscientiousness; }
+            else if (values.conscientiousness < 20) { response = responses.lowConscientiousness; warning = warnings.lowConscientiousness; }
+            else if (values.extraversion > 80) { response = responses.highExtraversion; warning = warnings.highExtraversion; }
+            else if (values.extraversion < 20) { response = responses.lowExtraversion; warning = warnings.lowExtraversion; }
+            else if (values.agreeableness > 80) { response = responses.highAgreeableness; warning = warnings.highAgreeableness; }
+            else if (values.agreeableness < 20) { response = responses.lowAgreeableness; warning = warnings.lowAgreeableness; }
+            else if (values.neuroticism > 80) { response = responses.highNeuroticism; warning = warnings.highNeuroticism; }
+            else if (values.neuroticism < 20) { response = responses.lowNeuroticism; warning = warnings.lowNeuroticism; }
             document.getElementById('ai-text').textContent = response;
-            
             const warningEl = document.getElementById('risk-warning');
             if (warning) {
                 document.getElementById('warning-text').textContent = warning;
@@ -1628,59 +262,37 @@
             } else {
                 warningEl.style.display = 'none';
             }
-            
-            // Update pentagon visualization
             updatePentagon(values);
         }
-        
-        // Helper function for trait colors
+
         function getTraitColor(trait) {
-            const colors = {
-                openness: '#10B981',
-                conscientiousness: '#F59E0B', 
-                extraversion: '#EF4444',
-                agreeableness: '#8B5CF6',
-                neuroticism: '#06B6D4'
-            };
+            const colors = { openness: '#10B981', conscientiousness: '#F59E0B', extraversion: '#EF4444', agreeableness: '#8B5CF6', neuroticism: '#06B6D4' };
             return colors[trait];
         }
 
-        // Pentagon drawing function
         function drawPentagon(canvas, values) {
             const ctx = canvas.getContext('2d');
             const centerX = canvas.width / 2;
             const centerY = canvas.height / 2;
-            const labelOffset = 35; // Space needed for labels
-            const padding = 10; // Additional padding
-            const radius = Math.min(centerX, centerY) - labelOffset - padding; // Account for labels and padding
-            
-            // Clear canvas
+            const labelOffset = 35;
+            const padding = 10;
+            const radius = Math.min(centerX, centerY) - labelOffset - padding;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            // Pentagon has 5 points, 72° apart (360/5)
             const angleStep = (Math.PI * 2) / 5;
-            // Start from top (-90° or -π/2)
             const startAngle = -Math.PI / 2;
-            
-            // Define the order: O, C, E, A, N (matching your display)
             const traits = ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'neuroticism'];
-            
-            // Calculate points
             const points = traits.map((trait, i) => {
                 const angle = startAngle + (i * angleStep);
-                const value = values[trait] / 100; // Normalize to 0-1
+                const value = values[trait] / 100;
                 return {
                     x: centerX + Math.cos(angle) * radius * value,
                     y: centerY + Math.sin(angle) * radius * value,
-                    labelX: centerX + Math.cos(angle) * (radius + 20), // Labels outside
+                    labelX: centerX + Math.cos(angle) * (radius + 20),
                     labelY: centerY + Math.sin(angle) * (radius + 20)
                 };
             });
-            
-            // Draw background pentagon guidelines (at 100%, 66%, 33%)
             const guideOpacities = [0.3, 0.2, 0.1];
             const guideScales = [1.0, 0.66, 0.33];
-            
             guideScales.forEach((scale, idx) => {
                 ctx.strokeStyle = `rgba(255, 255, 255, ${guideOpacities[idx]})`;
                 ctx.lineWidth = 1;
@@ -1689,14 +301,11 @@
                     const angle = startAngle + (i * angleStep);
                     const x = centerX + Math.cos(angle) * radius * scale;
                     const y = centerY + Math.sin(angle) * radius * scale;
-                    if (i === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
                 }
                 ctx.closePath();
                 ctx.stroke();
             });
-            
-            // Draw radial guide lines
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
             ctx.lineWidth = 1;
             for (let i = 0; i < 5; i++) {
@@ -1708,80 +317,48 @@
                 ctx.lineTo(x, y);
                 ctx.stroke();
             }
-            
-            // Draw filled pentagon with current values
-            ctx.fillStyle = 'rgba(99, 102, 241, 0.3)';
-            ctx.strokeStyle = 'rgba(99, 102, 241, 0.8)';
+            ctx.fillStyle = 'rgba(82, 179, 164, 0.25)';
+            ctx.strokeStyle = 'rgba(82, 179, 164, 0.85)';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            points.forEach((point, i) => {
-                if (i === 0) ctx.moveTo(point.x, point.y);
-                else ctx.lineTo(point.x, point.y);
-            });
+            points.forEach((point, i) => { if (i === 0) ctx.moveTo(point.x, point.y); else ctx.lineTo(point.x, point.y); });
             ctx.closePath();
             ctx.fill();
             ctx.stroke();
-            
-            // Draw trait points
             points.forEach((point, i) => {
                 ctx.fillStyle = getTraitColor(traits[i]);
-                ctx.strokeStyle = '#FFFFFF';
+                ctx.strokeStyle = '#0f1216';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.arc(point.x, point.y, 6, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
             });
-            
-            // Add labels
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = '14px Inter, sans-serif';
+            ctx.fillStyle = '#e8e4db';
+            ctx.font = '14px ui-monospace, Menlo, monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             const labels = ['O', 'C', 'E', 'A', 'N'];
-            points.forEach((point, i) => {
-                ctx.fillText(labels[i], point.labelX, point.labelY);
-            });
+            points.forEach((point, i) => { ctx.fillText(labels[i], point.labelX, point.labelY); });
         }
 
         function updatePentagon(values) {
             const canvas = document.getElementById('personality-pentagon');
             if (canvas) {
-                // Set up canvas for high DPI displays
-                const dpr = window.devicePixelRatio || 1;
-                const canvasSize = 340; // Increased size to fit labels
-                canvas.width = canvasSize * dpr;
-                canvas.height = canvasSize * dpr;
-                const ctx = canvas.getContext('2d');
-                ctx.scale(dpr, dpr);
-                // Reset to actual size for proper drawing
-                ctx.canvas.width = canvasSize;
-                ctx.canvas.height = canvasSize;
+                const canvasSize = 340;
+                canvas.width = canvasSize;
+                canvas.height = canvasSize;
                 canvas.style.width = canvasSize + 'px';
                 canvas.style.height = canvasSize + 'px';
-                
                 drawPentagon(canvas, values);
             }
         }
 
-        // Add event listeners
-        Object.values(sliders).forEach(slider => {
-            slider.addEventListener('input', updateResponse);
-        });
-        
-        // Initialize pentagon with default values on page load
+        Object.values(sliders).forEach(slider => { slider.addEventListener('input', updateResponse); });
+
         function initializePentagon() {
-            const initialValues = {
-                openness: 50,
-                conscientiousness: 50,
-                extraversion: 50,
-                agreeableness: 50,
-                neuroticism: 50
-            };
-            updatePentagon(initialValues);
+            updatePentagon({ openness: 50, conscientiousness: 50, extraversion: 50, agreeableness: 50, neuroticism: 50 });
         }
-        
-        // Run initialization when DOM loads
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initializePentagon);
         } else {
